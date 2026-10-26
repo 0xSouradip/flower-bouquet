@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "language": "English",
+    "native": "I love you",
+    "romanized": "I love you",
+    "region": "Global / Germanic"
+  },
+  {
+    "id": 2,
+    "language": "French",
+    "native": "Je t'aime",
+    "romanized": "Zhe tem",
+    "region": "France / Romance"
+  },
+  {
+    "id": 3,
+    "language": "Spanish",
+    "native": "Te amo",
+    "romanized": "Teh ah-moh",
+    "region": "Spain & Latin America / Romance"
+  },
+  {
+    "id": 4,
+    "language": "Italian",
+    "native": "Ti amo",
+    "romanized": "Tee ah-moh",
+    "region": "Italy / Romance"
+  },
+  {
+    "id": 5,
+    "language": "German",
+    "native": "Ich liebe dich",
+    "romanized": "Ikh lee-buh deekh",
+    "region": "Germany / Germanic"
+  },
+  {
+    "id": 6,
+    "language": "Portuguese",
+    "native": "Eu te amo",
+    "romanized": "Ew chee ah-moo",
+    "region": "Portugal & Brazil / Romance"
+  },
+  {
+    "id": 7,
+    "language": "Russian",
+    "native": "Я тебя люблю",
+    "romanized": "Ya tebya lyublyu",
+    "region": "Russia / Slavic"
+  },
+  {
+    "id": 8,
+    "language": "Japanese",
+    "native": "愛してる",
+    "romanized": "Aishiteru",
+    "region": "Japan / Japonic"
+  },
+  {
+    "id": 9,
+    "language": "Chinese (Mandarin)",
+    "native": "我爱你",
+    "romanized": "Wǒ ài nǐ",
+    "region": "China / Sinitic"
+  },
+  {
+    "id": 10,
+    "language": "Korean",
+    "native": "사랑해",
+    "romanized": "Saranghae",
+    "region": "Korea / Koreanic"
+  },
+  {
+    "id": 11,
+    "language": "Hindi",
+    "native": "मैं तुमसे प्यार करता हूँ",
+    "romanized": "Main tumse pyaar karta hoon",
+    "region": "India / Indo-Aryan"
+  },
+  {
+    "id": 12,
+    "language": "Bengali",
+    "native": "আমি তোমাকে ভালোবাসি",
+    "romanized": "Ami tomake bhalobashi",
+    "region": "India & Bangladesh / Indo-Aryan"
+  },
+  {
+    "id": 13,
+    "language": "Arabic",
+    "native": "أحبك",
+    "romanized": "Uhibbuki (female) / Uhibbuka (male)",
+    "region": "Middle East & North Africa / Semitic"
+  },
+  {
+    "id": 14,
+    "language": "Turkish",
+    "native": "Seni seviyorum",
+    "romanized": "Seh-nee seh-vee-yoh-room",
+    "region": "Turkey / Turkic"
+  },
+  {
+    "id": 15,
+    "language": "Dutch",
+    "native": "Ik hou van jou",
+    "romanized": "Ik how van yow",
+    "region": "Netherlands / Germanic"
+  },
+  {
+    "id": 16,
+    "language": "Greek",
+    "native": "Σ' αγαπώ",
+    "romanized": "S'agapo",
+    "region": "Greece / Hellenic"
+  },
+  {
+    "id": 17,
+    "language": "Polish",
+    "native": "Kocham cię",
+    "romanized": "Koh-hahm cheh",
+    "region": "Poland / Slavic"
+  },
+  {
+    "id": 18,
+    "language": "Swedish",
+    "native": "Jag älskar dig",
+    "romanized": "Yahg el-skar dey",
+    "region": "Sweden / Germanic"
+  },
+  {
+    "id": 19,
+    "language": "Norwegian",
+    "native": "Jeg elsker deg",
+    "romanized": "Yai el-sker dai",
+    "region": "Norway / Germanic"
+  },
+  {
+    "id": 20,
+    "language": "Danish",
+    "native": "Jeg elsker dig",
+    "romanized": "Yai el-skahr dai",
+    "region": "Denmark / Germanic"
+  },
+  {
+    "id": 21,
+    "language": "Finnish",
+    "native": "Minä rakastan sinua",
+    "romanized": "Mee-na rah-kas-tahn see-noo-ah",
+    "region": "Finland / Uralic"
+  },
+  {
+    "id": 22,
+    "language": "Czech",
+    "native": "Miluji tě",
+    "romanized": "Mee-loo-yee tyeh",
+    "region": "Czech Republic / Slavic"
+  },
+  {
+    "id": 23,
+    "language": "Hungarian",
+    "native": "Szeretlek",
+    "romanized": "Seh-ret-lek",
+    "region": "Hungary / Uralic"
+  },
+  {
+    "id": 24,
+    "language": "Romanian",
+    "native": "Te iubesc",
+    "romanized": "Teh yoo-besk",
+    "region": "Romania / Romance"
+  },
+  {
+    "id": 25,
+    "language": "Ukrainian",
+    "native": "Я тебе кохаю",
+    "romanized": "Ya tebe kokhayu",
+    "region": "Ukraine / Slavic"
+  },
+  {
+    "id": 26,
+    "language": "Vietnamese",
+    "native": "Anh yêu em",
+    "romanized": "Ahn eew em",
+    "region": "Vietnam / Austroasiatic"
+  },
+  {
+    "id": 27,
+    "language": "Thai",
+    "native": "ฉันรักเธอ",
+    "romanized": "Chan rak thoe",
+    "region": "Thailand / Kra-Dai"
+  },
+  {
+    "id": 28,
+    "language": "Indonesian",
+    "native": "Aku cinta kamu",
+    "romanized": "Ah-koo chin-tah kah-moo",
+    "region": "Indonesia / Austronesian"
+  },
+  {
+    "id": 29,
+    "language": "Malay",
+    "native": "Saya sayang awak",
+    "romanized": "Sah-yah sah-yahng ah-wak",
+    "region": "Malaysia / Austronesian"
+  },
+  {
+    "id": 30,
+    "language": "Tagalog (Filipino)",
+    "native": "Mahal kita",
+    "romanized": "Mah-hahl kee-tah",
+    "region": "Philippines / Austronesian"
+  },
+  {
+    "id": 31,
+    "language": "Swahili",
+    "native": "Nakupenda",
+    "romanized": "Nah-koo-pen-dah",
+    "region": "East Africa / Niger-Congo"
+  },
+  {
+    "id": 32,
+    "language": "Hebrew",
+    "native": "אני אוהב אותך",
+    "romanized": "Ani ohev otach (to female) / otcha (to male)",
+    "region": "Israel / Semitic"
+  },
+  {
+    "id": 33,
+    "language": "Persian (Farsi)",
+    "native": "دوستت دارم",
+    "romanized": "Dooset daram",
+    "region": "Iran / Indo-Iranian"
+  },
+  {
+    "id": 34,
+    "language": "Urdu",
+    "native": "میں آپ سے محبت کرتا ہوں",
+    "romanized": "Main aap se mohabbat karta hoon",
+    "region": "Pakistan & India / Indo-Aryan"
+  },
+  {
+    "id": 35,
+    "language": "Punjabi",
+    "native": "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+    "romanized": "Main tainu pyaar karda haan",
+    "region": "India & Pakistan / Indo-Aryan"
+  },
+  {
+    "id": 36,
+    "language": "Tamil",
+    "native": "நான் உன்னை காதலிக்கிறேன்",
+    "romanized": "Naan unnai kaadhalikkiren",
+    "region": "India & Sri Lanka / Dravidian"
+  },
+  {
+    "id": 37,
+    "language": "Telugu",
+    "native": "నేను నిన్ను ప్రేమిస్తున్నాను",
+    "romanized": "Nenu ninnu premistunnanu",
+    "region": "India / Dravidian"
+  },
+  {
+    "id": 38,
+    "language": "Marathi",
+    "native": "माझं तुझ्यावर प्रेम आहे",
+    "romanized": "Majha tujhyavar prem aahe",
+    "region": "India / Indo-Aryan"
+  },
+  {
+    "id": 39,
+    "language": "Gujarati",
+    "native": "હું તને પ્રેમ કરું છું",
+    "romanized": "Hoon tane prem karun chhun",
+    "region": "India / Indo-Aryan"
+  },
+  {
+    "id": 40,
+    "language": "Kannada",
+    "native": "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+    "romanized": "Naanu ninnannu preethisuththene",
+    "region": "India / Dravidian"
+  },
+  {
+    "id": 41,
+    "language": "Malayalam",
+    "native": "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+    "romanized": "Njan ninne snehikkunnu",
+    "region": "India / Dravidian"
+  },
+  {
+    "id": 42,
+    "language": "Irish (Gaeilge)",
+    "native": "Tá grá agam duit",
+    "romanized": "Taw graw uh-gum ditch",
+    "region": "Ireland / Celtic"
+  },
+  {
+    "id": 43,
+    "language": "Scottish Gaelic",
+    "native": "Tha gaol agam ort",
+    "romanized": "Hah gool ah-gum orst",
+    "region": "Scotland / Celtic"
+  },
+  {
+    "id": 44,
+    "language": "Welsh",
+    "native": "Rwy'n dy garu di",
+    "romanized": "Rooin duh gah-ree dee",
+    "region": "Wales / Celtic"
+  },
+  {
+    "id": 45,
+    "language": "Icelandic",
+    "native": "Ég elska þig",
+    "romanized": "Yehk el-skah thik",
+    "region": "Iceland / Germanic"
+  },
+  {
+    "id": 46,
+    "language": "Bulgarian",
+    "native": "Обичам те",
+    "romanized": "Obicham te",
+    "region": "Bulgaria / Slavic"
+  },
+  {
+    "id": 47,
+    "language": "Serbian",
+    "native": "Волим те",
+    "romanized": "Volim te",
+    "region": "Serbia / Slavic"
+  },
+  {
+    "id": 48,
+    "language": "Croatian",
+    "native": "Volim te",
+    "romanized": "Voh-leem teh",
+    "region": "Croatia / Slavic"
+  },
+  {
+    "id": 49,
+    "language": "Slovak",
+    "native": "Ľúbim ťa",
+    "romanized": "Lyoo-bim tya",
+    "region": "Slovakia / Slavic"
+  },
+  {
+    "id": 50,
+    "language": "Slovenian",
+    "native": "Ljubim te",
+    "romanized": "Lyoo-beem teh",
+    "region": "Slovenia / Slavic"
+  },
+  {
+    "id": 51,
+    "language": "Lithuanian",
+    "native": "Aš tave myliu",
+    "romanized": "Ash tah-veh mee-lyoo",
+    "region": "Lithuania / Baltic"
+  },
+  {
+    "id": 52,
+    "language": "Latvian",
+    "native": "Es tevi mīlu",
+    "romanized": "Es teh-vee mee-loo",
+    "region": "Latvia / Baltic"
+  },
+  {
+    "id": 53,
+    "language": "Estonian",
+    "native": "Ma armastan sind",
+    "romanized": "Mah ahr-mah-stahn sind",
+    "region": "Estonia / Uralic"
+  },
+  {
+    "id": 54,
+    "language": "Albanian",
+    "native": "Të dua",
+    "romanized": "Tuh doo-ah",
+    "region": "Albania / Indo-European"
+  },
+  {
+    "id": 55,
+    "language": "Macedonian",
+    "native": "Те сакам",
+    "romanized": "Te sakam",
+    "region": "North Macedonia / Slavic"
+  },
+  {
+    "id": 56,
+    "language": "Georgian",
+    "native": "მიყვარხარ",
+    "romanized": "Mikvarkhar",
+    "region": "Georgia / Kartvelian"
+  },
+  {
+    "id": 57,
+    "language": "Armenian",
+    "native": "Ես քեզ սիրում եմ",
+    "romanized": "Yes kez sirum em",
+    "region": "Armenia / Indo-European"
+  },
+  {
+    "id": 58,
+    "language": "Azerbaijani",
+    "native": "Səni sevirəm",
+    "romanized": "Seh-nee seh-vee-ram",
+    "region": "Azerbaijan / Turkic"
+  },
+  {
+    "id": 59,
+    "language": "Kazakh",
+    "native": "Мен сені сүйемін",
+    "romanized": "Men seni süyemin",
+    "region": "Kazakhstan / Turkic"
+  },
+  {
+    "id": 60,
+    "language": "Uzbek",
+    "native": "Men seni sevaman",
+    "romanized": "Men seni sevaman",
+    "region": "Uzbekistan / Turkic"
+  },
+  {
+    "id": 61,
+    "language": "Mongolian",
+    "native": "Би чамд хайртай",
+    "romanized": "Bi chamd khairtai",
+    "region": "Mongolia / Mongolic"
+  },
+  {
+    "id": 62,
+    "language": "Nepali",
+    "native": "म तिमीलाई माया गर्छु",
+    "romanized": "Ma timilai maya garchhu",
+    "region": "Nepal / Indo-Aryan"
+  },
+  {
+    "id": 63,
+    "language": "Sinhala",
+    "native": "මම ඔයාට ආදරෙයි",
+    "romanized": "Mama oyāṭa ādareyi",
+    "region": "Sri Lanka / Indo-Aryan"
+  },
+  {
+    "id": 64,
+    "language": "Burmese",
+    "native": "မင်းကိုချစ်တယ်",
+    "romanized": "Min ko chit de",
+    "region": "Myanmar / Sino-Tibetan"
+  },
+  {
+    "id": 65,
+    "language": "Khmer",
+    "native": "ខ្ញុំស្រឡាញ់អ្នក",
+    "romanized": "Khnhom sralanh anak",
+    "region": "Cambodia / Austroasiatic"
+  },
+  {
+    "id": 66,
+    "language": "Lao",
+    "native": "ຂ້ອຍຮັກເຈົ້າ",
+    "romanized": "Khoi hak chao",
+    "region": "Laos / Kra-Dai"
+  },
+  {
+    "id": 67,
+    "language": "Tibetan",
+    "native": "ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད།",
+    "romanized": "Nga khyed rang la dga' po yod",
+    "region": "Tibet / Sino-Tibetan"
+  },
+  {
+    "id": 68,
+    "language": "Amharic",
+    "native": "እወድሻለሁ",
+    "romanized": "Iwedishalehu (to female) / Iwedihalehu (to male)",
+    "region": "Ethiopia / Semitic"
+  },
+  {
+    "id": 69,
+    "language": "Yoruba",
+    "native": "Mo nifẹ rẹ",
+    "romanized": "Moh nee-feh reh",
+    "region": "Nigeria / Niger-Congo"
+  },
+  {
+    "id": 70,
+    "language": "Igbo",
+    "native": "A hụrụ m gị n'anya",
+    "romanized": "Ah hoo-roo m gee n-ahn-yah",
+    "region": "Nigeria / Niger-Congo"
+  },
+  {
+    "id": 71,
+    "language": "Hausa",
+    "native": "Ina son ki",
+    "romanized": "Ee-nah sohn kee (to female) / kah (to male)",
+    "region": "West Africa / Afroasiatic"
+  },
+  {
+    "id": 72,
+    "language": "Zulu",
+    "native": "Ngiyakuthanda",
+    "romanized": "Ngee-yah-koo-tahn-dah",
+    "region": "South Africa / Niger-Congo"
+  },
+  {
+    "id": 73,
+    "language": "Xhosa",
+    "native": "Ndiyakuthanda",
+    "romanized": "Ndee-yah-koo-tahn-dah",
+    "region": "South Africa / Niger-Congo"
+  },
+  {
+    "id": 74,
+    "language": "Afrikaans",
+    "native": "Ek het jou lief",
+    "romanized": "Ek het yo leef",
+    "region": "South Africa / Germanic"
+  },
+  {
+    "id": 75,
+    "language": "Malagasy",
+    "native": "Tiako ianao",
+    "romanized": "Tee-ah-koo ee-ah-now",
+    "region": "Madagascar / Austronesian"
+  },
+  {
+    "id": 76,
+    "language": "Somali",
+    "native": "Waan ku jecelahay",
+    "romanized": "Wahn koo jeh-cheh-lah-hai",
+    "region": "Somalia / Cushitic"
+  },
+  {
+    "id": 77,
+    "language": "Kurdish",
+    "native": "Ez hej te dikim",
+    "romanized": "Ez hezh teh dih-kim",
+    "region": "Kurdistan / Indo-Iranian"
+  },
+  {
+    "id": 78,
+    "language": "Pashto",
+    "native": "زه ستا سره مینه لرم",
+    "romanized": "Za sta sara meena laram",
+    "region": "Afghanistan & Pakistan / Indo-Iranian"
+  },
+  {
+    "id": 79,
+    "language": "Hawaiian",
+    "native": "Aloha au iā ʻoe",
+    "romanized": "Ah-loh-hah ow ee-ah oy",
+    "region": "Hawaii / Austronesian"
+  },
+  {
+    "id": 80,
+    "language": "Maori",
+    "native": "Aroha ahau ki a koe",
+    "romanized": "Ah-roh-hah ah-how kee ah koy",
+    "region": "New Zealand / Austronesian"
+  },
+  {
+    "id": 81,
+    "language": "Samoan",
+    "native": "Ou te alofa ia te oe",
+    "romanized": "Oh teh ah-loh-fah ee-ah teh oy",
+    "region": "Samoa / Austronesian"
+  },
+  {
+    "id": 82,
+    "language": "Fijian",
+    "native": "Au domoni iko",
+    "romanized": "Ow doh-moh-nee ee-koh",
+    "region": "Fiji / Austronesian"
+  },
+  {
+    "id": 83,
+    "language": "Tahitian",
+    "native": "Ua here vau ia oe",
+    "romanized": "Oo-ah heh-reh vow ee-ah oy",
+    "region": "Tahiti / Austronesian"
+  },
+  {
+    "id": 84,
+    "language": "Latin",
+    "native": "Te amo",
+    "romanized": "Teh ah-moh",
+    "region": "Ancient Rome / Italic"
+  },
+  {
+    "id": 85,
+    "language": "Esperanto",
+    "native": "Mi amas vin",
+    "romanized": "Mee ah-mahs veen",
+    "region": "International Auxiliary"
+  },
+  {
+    "id": 86,
+    "language": "Basque",
+    "native": "Maite zaitut",
+    "romanized": "My-teh zy-toot",
+    "region": "Basque Country / Language Isolate"
+  },
+  {
+    "id": 87,
+    "language": "Catalan",
+    "native": "T'estimo",
+    "romanized": "Tes-tee-moo",
+    "region": "Catalonia / Romance"
+  },
+  {
+    "id": 88,
+    "language": "Galician",
+    "native": "Ámote",
+    "romanized": "Ah-moh-teh",
+    "region": "Galicia (Spain) / Romance"
+  },
+  {
+    "id": 89,
+    "language": "Maltese",
+    "native": "Inħobbok",
+    "romanized": "In-hob-bok",
+    "region": "Malta / Semitic"
+  },
+  {
+    "id": 90,
+    "language": "Luxembourgish",
+    "native": "Ech hunn dech gär",
+    "romanized": "Esh hoon desh gehr",
+    "region": "Luxembourg / Germanic"
+  },
+  {
+    "id": 91,
+    "language": "Yiddish",
+    "native": "איך האָב דיך ליב",
+    "romanized": "Ikh hob dikh lib",
+    "region": "Ashkenazi Jewish / Germanic"
+  },
+  {
+    "id": 92,
+    "language": "Belarusian",
+    "native": "Я цябе кахаю",
+    "romanized": "Ya tsyabye kakhayu",
+    "region": "Belarus / Slavic"
+  },
+  {
+    "id": 93,
+    "language": "Corsican",
+    "native": "Ti tengu caru",
+    "romanized": "Tee ten-goo kah-roo",
+    "region": "Corsica / Romance"
+  },
+  {
+    "id": 94,
+    "language": "Javanese",
+    "native": "Aku tresna sampeyan",
+    "romanized": "Ah-koo tres-nah sahm-peh-yahn",
+    "region": "Java (Indonesia) / Austronesian"
+  },
+  {
+    "id": 95,
+    "language": "Sundanese",
+    "native": "Abdi bogoh ka anjeun",
+    "romanized": "Ahb-dee boh-goh kah ahn-jeun",
+    "region": "Java (Indonesia) / Austronesian"
+  },
+  {
+    "id": 96,
+    "language": "Cebuano",
+    "native": "Gihigugma tika",
+    "romanized": "Gee-hee-goog-mah tee-kah",
+    "region": "Philippines / Austronesian"
+  },
+  {
+    "id": 97,
+    "language": "Cantonese",
+    "native": "我愛你",
+    "romanized": "Ngóh oi néih",
+    "region": "Hong Kong & Southern China / Sinitic"
+  },
+  {
+    "id": 98,
+    "language": "Sanskrit",
+    "native": "त्वयि स्निह्यामि",
+    "romanized": "Tvayi snihyāmi",
+    "region": "Ancient India / Indo-Aryan"
+  },
+  {
+    "id": 99,
+    "language": "Haitian Creole",
+    "native": "Mwen renmen ou",
+    "romanized": "Mwen ren-men oo",
+    "region": "Haiti / French Creole"
+  },
+  {
+    "id": 100,
+    "language": "Klingon",
+    "native": "qamuSHa'",
+    "romanized": "qah-moosh-HAH",
+    "region": "Constructed (Star Trek) / Pop Culture"
+  }
+]

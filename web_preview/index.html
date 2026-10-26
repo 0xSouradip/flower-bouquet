@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💐 Flower Bouquet & 100 Languages of Love ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="stars-container" id="stars"></div>
+
+  <header class="header">
+    <h1 class="glow-title">Flower Bouquet of Love</h1>
+    <p class="subtitle">"I Love You" in 100 Different Languages</p>
+  </header>
+
+  <main class="main-container">
+    <!-- Bouquet Canvas Section -->
+    <div class="canvas-card">
+      <canvas id="bouquetCanvas" width="560" height="540"></canvas>
+      <div class="canvas-hint">✨ Click anywhere on the canvas to spawn love hearts ✨</div>
+    </div>
+
+    <!-- 100 Languages Showcase Section -->
+    <div class="showcase-card">
+      <div class="card-badge" id="langBadge">#1 of 100</div>
+      <div class="love-display">
+        <h2 class="native-text" id="nativeText">"I love you"</h2>
+        <div class="romanized-text" id="romanizedText">Pronunciation: I love you</div>
+        <div class="lang-meta" id="langMeta">English • Global / Germanic</div>
+      </div>
+
+      <div class="controls-row">
+        <button id="prevBtn" class="btn btn-secondary" title="Previous Language">⏮ Prev</button>
+        <button id="playBtn" class="btn btn-accent" title="Play / Pause Slideshow">⏸ Pause</button>
+        <button id="nextBtn" class="btn btn-secondary" title="Next Language">Next ⏭</button>
+        <button id="randBtn" class="btn btn-secondary" title="Random Language">🎲 Surprise</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Search languages, regions, scripts..." autocomplete="off">
+      </div>
+
+      <div class="list-wrapper">
+        <div class="languages-list" id="languagesList"></div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="quoteBtn" class="btn btn-subtle">💌 Romantic Quote</button>
+        <button id="copyBtn" class="btn btn-subtle">📋 Copy Text</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Crafted with ❤️ in Python & Web Canvas • Open Source on GitHub</p>
+  </footer>
+
+  <div id="toast" class="toast">Copied to clipboard! 💖</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

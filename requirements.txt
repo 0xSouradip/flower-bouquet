@@ -1,0 +1,6 @@
+# Core dependencies:
+# The core project uses Python's standard library modules (turtle, tkinter, json, math, random, time).
+# No external pip packages are strictly required!
+
+# Optional dependencies for enhanced features:
+colorama>=0.4.6
