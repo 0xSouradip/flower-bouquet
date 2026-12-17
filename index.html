@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Built one word at a time — 3D Cable-Stayed Bridge</title>
-  <meta name="description" content="A 3D blueprint cable-stayed bridge assembling itself out of thousands of structural words." />
-  <meta property="og:title" content="Built one word at a time" />
-  <meta property="og:description" content="Interactive 3D blueprint cable-stayed bridge built from thousands of words." />
+  <title>I Love You — In 100 Languages (3D Blooming Flower)</title>
+  <meta name="description" content="A 3D flower with stem, leaves, and blooming petals built out of 'I love you' in 100 different languages." />
+  <meta property="og:title" content="I Love You — In 100 Languages" />
+  <meta property="og:description" content="Watch a 3D flower bloom out of 'I love you' written in 100 languages." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23040c1a'/%3E%3Cpath d='M8 44h48M22 16v32M42 16v32' stroke='%2338bdf8' stroke-width='3' fill='none'/%3E%3Cpath d='M22 18L10 44M22 22L32 44M42 18L54 44M42 22L32 44' stroke='%23ffb020' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090514'/%3E%3Cpath d='M32 34v22' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M32 45c-6-2-10-6-10-6s5-4 10 0' fill='%2310b981'/%3E%3Ccircle cx='32' cy='24' r='6' fill='%23fbbf24'/%3E%3Cellipse cx='32' cy='14' rx='5' ry='8' fill='%23ff4d8d'/%3E%3Cellipse cx='22' cy='22' rx='8' ry='5' transform='rotate(-25 22 22)' fill='%23fb7185'/%3E%3Cellipse cx='42' cy='22' rx='8' ry='5' transform='rotate(25 42 22)' fill='%23fb7185'/%3E%3C/svg%3E" />
   <style>
     * {
       box-sizing: border-box;
@@ -19,16 +19,16 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #020813;
-      color: #e6f4ff;
-      font-family: "Consolas", "Courier New", monospace;
+      background: radial-gradient(circle at 50% 45%, #160926 0%, #070412 72%, #03020a 100%);
+      color: #fff5f8;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* 9:16 Vertical Blueprint Frame */
+    /* Vertical 9:16 Showcase Frame on Desktop, Fullscreen on Mobile */
     #viewport-frame {
       position: relative;
       aspect-ratio: 9 / 16;
@@ -36,12 +36,13 @@
       width: auto;
       max-width: 100vw;
       max-height: 100vh;
-      background: #040c1a;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: radial-gradient(circle at 50% 42%, #1b0a2e 0%, #090416 68%, #04020c 100%);
+      border: 1px solid rgba(255, 126, 179, 0.24);
       box-shadow:
-        0 0 50px rgba(0, 180, 255, 0.12),
-        inset 0 0 40px rgba(4, 12, 26, 0.9);
+        0 0 60px rgba(255, 77, 141, 0.16),
+        inset 0 0 48px rgba(4, 2, 12, 0.85);
       overflow: hidden;
+      border-radius: 10px;
     }
 
     @media (max-aspect-ratio: 9/16) {
@@ -49,6 +50,7 @@
         width: 100vw;
         height: 100vh;
         border: none;
+        border-radius: 0;
       }
     }
 
@@ -65,54 +67,39 @@
       height: 100%;
     }
 
-    /* Subtle Blueprint CAD Overlay */
-    .blueprint-corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(56, 189, 248, 0.45);
-      border-style: solid;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .corner-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
-    .corner-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
-    .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
-    .corner-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
-
     /* Top Title */
     #header-overlay {
       position: absolute;
       top: 22px;
-      left: 18px;
-      right: 18px;
+      left: 16px;
+      right: 16px;
       text-align: center;
       pointer-events: none;
       z-index: 4;
     }
 
     #header-overlay .eyebrow {
-      font-size: 9px;
+      font-size: 9.5px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: rgba(56, 189, 248, 0.72);
+      color: rgba(253, 164, 175, 0.78);
       margin-bottom: 5px;
     }
 
     #header-overlay h1 {
-      font-size: clamp(16px, 2.5vh, 23px);
+      font-size: clamp(17px, 2.5vh, 24px);
       font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #f0f9ff;
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+      letter-spacing: 0.03em;
+      color: #fff5f8;
+      text-shadow: 0 0 18px rgba(255, 77, 141, 0.55);
     }
 
-    /* Bottom Stage Line */
+    /* Bottom Stage & Language Line */
     #footer-overlay {
       position: absolute;
-      bottom: 18px;
-      left: 18px;
-      right: 18px;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
       pointer-events: none;
       z-index: 4;
       display: flex;
@@ -121,15 +108,24 @@
       gap: 7px;
     }
 
+    #lang-spotlight {
+      font-size: clamp(12px, 1.7vh, 15px);
+      font-weight: 500;
+      color: #ffd1e1;
+      text-shadow: 0 0 12px rgba(255, 77, 141, 0.65);
+      min-height: 20px;
+      text-align: center;
+    }
+
     #stage-line {
-      font-size: clamp(10px, 1.45vh, 12px);
+      font-size: clamp(9.5px, 1.3vh, 11px);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #bae6fd;
-      background: rgba(4, 14, 30, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 5px 12px;
-      border-radius: 3px;
+      color: #fbcfe8;
+      background: rgba(16, 6, 30, 0.68);
+      border: 1px solid rgba(255, 126, 179, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
       text-align: center;
       backdrop-filter: blur(4px);
     }
@@ -137,7 +133,7 @@
     #progress-track {
       width: 68%;
       height: 2px;
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(255, 126, 179, 0.18);
       border-radius: 2px;
       overflow: hidden;
     }
@@ -145,8 +141,8 @@
     #progress-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #ffb020);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      background: linear-gradient(90deg, #34d399, #ff4d8d, #fbbf24);
+      box-shadow: 0 0 8px rgba(255, 77, 141, 0.7);
     }
 
     #web-controls {
@@ -157,23 +153,23 @@
     }
 
     .ctrl-btn {
-      background: rgba(4, 14, 30, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #bae6fd;
+      background: rgba(18, 8, 34, 0.74);
+      border: 1px solid rgba(255, 126, 179, 0.32);
+      color: #fbcfe8;
       font-family: inherit;
       font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 3px;
+      padding: 4px 11px;
+      border-radius: 999px;
       cursor: pointer;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
 
     .ctrl-btn:hover {
-      border-color: #38bdf8;
+      border-color: #ff7eb3;
       color: #ffffff;
-      background: rgba(14, 42, 78, 0.82);
+      background: rgba(45, 16, 68, 0.85);
     }
   </style>
 </head>
@@ -181,18 +177,14 @@
   <div id="viewport-frame">
     <div id="canvas-container"></div>
 
-    <div class="blueprint-corner corner-tl"></div>
-    <div class="blueprint-corner corner-tr"></div>
-    <div class="blueprint-corner corner-bl"></div>
-    <div class="blueprint-corner corner-br"></div>
-
     <header id="header-overlay">
-      <div class="eyebrow">STRUCTURAL BLUEPRINT // REV 04</div>
-      <h1>Built one word at a time</h1>
+      <div class="eyebrow">BLOOMING ONE WORD AT A TIME</div>
+      <h1>I Love You in 100 Languages</h1>
     </header>
 
     <footer id="footer-overlay">
-      <div id="stage-line">STAGE 01 // SURVEY DUST &amp; RIVER DATUM</div>
+      <div id="lang-spotlight">English — I love you</div>
+      <div id="stage-line">STAGE 01 // STARLIGHT &amp; POLLEN DUST</div>
       <div id="progress-track">
         <div id="progress-fill"></div>
       </div>
@@ -209,38 +201,63 @@
     (function () {
       const container = document.getElementById("canvas-container");
       const stageLineEl = document.getElementById("stage-line");
+      const langSpotlightEl = document.getElementById("lang-spotlight");
       const progressFillEl = document.getElementById("progress-fill");
 
-      const WORDS = [
-        "load",
-        "beam",
-        "pier",
-        "cable",
-        "concrete",
-        "steel",
-        "span",
-        "tension",
-        "compression",
-        "foundation"
+      // All 100 "I love you" phrases from languages.json
+      const LANGUAGES = [
+        ["English", "I love you"], ["French", "Je t'aime"], ["Spanish", "Te amo"],
+        ["Italian", "Ti amo"], ["German", "Ich liebe dich"], ["Portuguese", "Eu te amo"],
+        ["Russian", "Я тебя люблю"], ["Japanese", "愛してる"], ["Chinese (Mandarin)", "我爱你"],
+        ["Korean", "사랑해"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Bengali", "আমি তোমাকে ভালোবাসি"],
+        ["Arabic", "أحبك"], ["Turkish", "Seni seviyorum"], ["Dutch", "Ik hou van jou"],
+        ["Greek", "Σ' αγαπώ"], ["Polish", "Kocham cię"], ["Swedish", "Jag älskar dig"],
+        ["Norwegian", "Jeg elsker deg"], ["Danish", "Jeg elsker dig"], ["Finnish", "Minä rakastan sinua"],
+        ["Czech", "Miluji tě"], ["Hungarian", "Szeretlek"], ["Romanian", "Te iubesc"],
+        ["Ukrainian", "Я тебе кохаю"], ["Vietnamese", "Anh yêu em"], ["Thai", "ฉันรักเธอ"],
+        ["Indonesian", "Aku cinta kamu"], ["Malay", "Saya sayang awak"], ["Tagalog", "Mahal kita"],
+        ["Swahili", "Nakupenda"], ["Hebrew", "אני אוהב אותך"], ["Persian", "دوستت دارم"],
+        ["Urdu", "میں آپ سے محبت کرتا ہوں"], ["Punjabi", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Tamil", "நான் உன்னை காதலிக்கிறேன்"],
+        ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Marathi", "माझं तुझ्यावर प्रेम आहे"], ["Gujarati", "હું તને પ્રેમ કરું છું"],
+        ["Kannada", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Irish", "Tá grá agam duit"],
+        ["Scottish Gaelic", "Tha gaol agam ort"], ["Welsh", "Rwy'n dy garu di"], ["Icelandic", "Ég elska þig"],
+        ["Bulgarian", "Обичам те"], ["Serbian", "Волим те"], ["Croatian", "Volim te"],
+        ["Slovak", "Ľúbim ťa"], ["Slovenian", "Ljubim te"], ["Lithuanian", "Aš tave myliu"],
+        ["Latvian", "Es tevi mīlu"], ["Estonian", "Ma armastan sind"], ["Albanian", "Të dua"],
+        ["Macedonian", "Те сакам"], ["Georgian", "მიყვარხარ"], ["Armenian", "Ես քեզ սիրում եմ"],
+        ["Azerbaijani", "Səni sevirəm"], ["Kazakh", "Мен сені сүйемін"], ["Uzbek", "Men seni sevaman"],
+        ["Mongolian", "Би чамд хайртай"], ["Nepali", "म तिमीलाई माया गर्छु"], ["Sinhala", "මම ඔයාට ආදරෙයි"],
+        ["Burmese", "မင်းကိုချစ်တယ်"], ["Khmer", "ខ្ញុំស្រឡាញ់អ្នក"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"],
+        ["Tibetan", "ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད།"], ["Amharic", "እወድሻለሁ"], ["Yoruba", "Mo nifẹ rẹ"],
+        ["Igbo", "A hụrụ m gị n'anya"], ["Hausa", "Ina son ki"], ["Zulu", "Ngiyakuthanda"],
+        ["Xhosa", "Ndiyakuthanda"], ["Afrikaans", "Ek het jou lief"], ["Malagasy", "Tiako ianao"],
+        ["Somali", "Waan ku jecelahay"], ["Kurdish", "Ez hej te dikim"], ["Pashto", "زه ستا سره مینه لرم"],
+        ["Hawaiian", "Aloha au iā ʻoe"], ["Maori", "Aroha ahau ki a koe"], ["Samoan", "Ou te alofa ia te oe"],
+        ["Fijian", "Au domoni iko"], ["Tahitian", "Ua here vau ia oe"], ["Latin", "Te amo"],
+        ["Esperanto", "Mi amas vin"], ["Basque", "Maite zaitut"], ["Catalan", "T'estimo"],
+        ["Galician", "Ámote"], ["Maltese", "Inħobbok"], ["Luxembourgish", "Ech hunn dech gär"],
+        ["Yiddish", "איך האָב דיך ליב"], ["Belarusian", "Я цябе кахаю"], ["Corsican", "Ti tengu caru"],
+        ["Javanese", "Aku tresna sampeyan"], ["Sundanese", "Abdi bogoh ka anjeun"], ["Cebuano", "Gihigugma tika"],
+        ["Cantonese", "我愛你"], ["Sanskrit", "त्वयि स्निह्यामि"], ["Haitian Creole", "Mwen renmen ou"],
+        ["Klingon", "qamuSHa'"]
       ];
-      const WORD_INDEX = Object.fromEntries(WORDS.map((w, i) => [w, i]));
 
-      const LOOP_DURATION = 15.5; // ~15s cycle then loop
+      const LOOP_DURATION = 16.0;
 
       // Scene & Renderer
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x040c1a);
-      scene.fog = new THREE.FogExp2(0x040c1a, 0.011);
+      scene.fog = new THREE.FogExp2(0x090416, 0.015);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
+        alpha: true,
         powerPreference: "high-performance"
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.appendChild(renderer.domElement);
 
-      const camera = new THREE.PerspectiveCamera(44, 9 / 16, 0.2, 260);
-      camera.position.set(0, 14, 52);
+      const camera = new THREE.PerspectiveCamera(44, 9 / 16, 0.2, 200);
+      camera.position.set(0, 1.5, 32);
 
       function resize() {
         const rect = container.getBoundingClientRect();
@@ -254,89 +271,77 @@
       resize();
 
       // ------------------------------------------------------------------
-      // 1. Blueprint Grids & River Surface
+      // 1. Soft Ambient Ground Glow & Starlight
       // ------------------------------------------------------------------
-      function createBlueprintEnvironment() {
-        const envGroup = new THREE.Group();
-
-        // Main riverbed / datum grid
-        const mainGrid = new THREE.GridHelper(130, 65, 0x164e7a, 0x0b2540);
-        mainGrid.position.y = -0.05;
-        mainGrid.material.transparent = true;
-        mainGrid.material.opacity = 0.55;
-        envGroup.add(mainGrid);
-
-        // Subtle vertical blueprint drafting plane behind the bridge
-        const backGrid = new THREE.GridHelper(120, 48, 0x113a5d, 0x081d33);
-        backGrid.rotation.x = Math.PI / 2;
-        backGrid.position.set(0, 20, -24);
-        backGrid.material.transparent = true;
-        backGrid.material.opacity = 0.28;
-        envGroup.add(backGrid);
-
-        // Faint river channel lines along Z (under the bridge span)
-        const riverGeo = new THREE.PlaneBufferGeometry(120, 28, 36, 10);
-        riverGeo.rotateX(-Math.PI / 2);
-        const riverMat = new THREE.MeshBasicMaterial({
-          color: 0x082a4a,
-          wireframe: true,
+      (function createAtmosphere() {
+        const ringGeo = new THREE.RingGeometry(0.1, 10, 48);
+        ringGeo.rotateX(-Math.PI / 2);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xff4d8d,
           transparent: true,
-          opacity: 0.28
+          opacity: 0.09,
+          side: THREE.DoubleSide
         });
-        const riverMesh = new THREE.Mesh(riverGeo, riverMat);
-        riverMesh.position.y = 0.02;
-        envGroup.add(riverMesh);
+        const baseGlow = new THREE.Mesh(ringGeo, ringMat);
+        baseGlow.position.y = -11.5;
+        scene.add(baseGlow);
 
-        // Riverbank datum lines at x = +/- 22
-        const bankMat = new THREE.LineBasicMaterial({
-          color: 0x38bdf8,
+        // Subtle starlight dots
+        const starCount = 260;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 44;
+          starPos[i * 3 + 1] = (Math.random() - 0.4) * 42;
+          starPos[i * 3 + 2] = (Math.random() - 0.5) * 32 - 8;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+        const starMat = new THREE.PointsMaterial({
+          color: 0xfbcfe8,
+          size: 0.14,
           transparent: true,
-          opacity: 0.24
+          opacity: 0.45
         });
-        [-22, 22].forEach((bx) => {
-          const pts = [
-            new THREE.Vector3(bx, 0.08, -20),
-            new THREE.Vector3(bx, 0.08, 20)
-          ];
-          const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-          envGroup.add(new THREE.Line(lineGeo, bankMat));
-        });
-
-        scene.add(envGroup);
-        return { riverGeo };
-      }
-
-      const { riverGeo } = createBlueprintEnvironment();
+        scene.add(new THREE.Points(starGeo, starMat));
+      })();
 
       // ------------------------------------------------------------------
-      // 2. Crisp Word Atlas Texture (2 cols x 5 rows = 10 words)
+      // 2. 10x10 Word Atlas Texture (100 "I love you" phrases)
       // ------------------------------------------------------------------
-      function createWordAtlas() {
-        const cols = 2;
-        const rows = 5;
-        const cellW = 512;
+      function createLanguageAtlas() {
+        const cols = 10;
+        const rows = 10;
+        const cellW = 256;
         const cellH = 128;
         const canvas = document.createElement("canvas");
-        canvas.width = cols * cellW;
-        canvas.height = rows * cellH;
+        canvas.width = cols * cellW;  // 2560
+        canvas.height = rows * cellH; // 1280
         const ctx = canvas.getContext("2d");
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = '700 62px "Consolas", "Courier New", monospace';
 
-        WORDS.forEach((word, idx) => {
+        LANGUAGES.forEach(([, phrase], idx) => {
           const col = idx % cols;
           const row = Math.floor(idx / cols);
           const cx = col * cellW + cellW * 0.5;
           const cy = row * cellH + cellH * 0.5;
 
-          // Subtle crisp halo so words remain legible over grid lines
+          // Auto-fit font size so even long phrases fit crisply inside the cell
+          let fontSize = 36;
+          ctx.font = `600 ${fontSize}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+          let measured = ctx.measureText(phrase).width;
+          const maxW = cellW - 20;
+          if (measured > maxW) {
+            fontSize = Math.max(17, Math.floor(fontSize * (maxW / measured)));
+            ctx.font = `600 ${fontSize}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+          }
+
           ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
           ctx.shadowBlur = 6;
           ctx.fillStyle = "#ffffff";
-          ctx.fillText(word, cx, cy);
+          ctx.fillText(phrase, cx, cy);
         });
 
         const tex = new THREE.CanvasTexture(canvas);
@@ -347,12 +352,12 @@
         return tex;
       }
 
-      const wordAtlas = createWordAtlas();
+      const wordAtlas = createLanguageAtlas();
 
       // ------------------------------------------------------------------
-      // 3. Deterministic PRNG for reproducible layout
+      // 3. Deterministic PRNG
       // ------------------------------------------------------------------
-      let seed = 421337;
+      let seed = 20261217;
       function rand() {
         seed = (seed * 1664525 + 1013904223) >>> 0;
         return seed / 4294967296;
@@ -360,39 +365,59 @@
       function randRange(min, max) {
         return min + rand() * (max - min);
       }
-      function pick(arr) {
-        return arr[Math.floor(rand() * arr.length)];
-      }
 
       // ------------------------------------------------------------------
-      // 4. Build Bridge Word Instances (~4,600 words)
+      // 4. Build 3D Flower Out of "I love you" Words (~4,200 words)
       // ------------------------------------------------------------------
       const instances = [];
 
-      // Colors
-      const C_WHITE = new THREE.Color(0xf8fcff);
-      const C_CYAN_BRIGHT = new THREE.Color(0x5eead4);
-      const C_CYAN = new THREE.Color(0x38bdf8);
-      const C_CYAN_SOFT = new THREE.Color(0x93c5fd);
-      const C_AMBER_WARM = new THREE.Color(0xffb020);
-      const C_AMBER_GOLD = new THREE.Color(0xffcf56);
-      const C_AMBER_DEEP = new THREE.Color(0xff8c1a);
+      // Palettes
+      const STEM_GREENS = [
+        new THREE.Color(0x10b981),
+        new THREE.Color(0x34d399),
+        new THREE.Color(0x6ee7b7),
+        new THREE.Color(0x059669)
+      ];
+      const CORE_GOLDS = [
+        new THREE.Color(0xfbbf24),
+        new THREE.Color(0xfde68a),
+        new THREE.Color(0xf59e0b)
+      ];
+      const PETAL_COLORS = [
+        new THREE.Color(0xff4d8d),
+        new THREE.Color(0xff7eb3),
+        new THREE.Color(0xfb7185),
+        new THREE.Color(0xfda4af),
+        new THREE.Color(0xf43f5e),
+        new THREE.Color(0xffe4e6)
+      ];
+      const DUST_COLORS = [
+        new THREE.Color(0xfda4af),
+        new THREE.Color(0xfde68a),
+        new THREE.Color(0xfbcfe8)
+      ];
+
+      function pickColor(arr) {
+        return arr[Math.floor(rand() * arr.length)];
+      }
 
       function addWord({
-        word,
+        langIdx,
         startPos,
         targetPos,
         tStart,
         tEnd,
-        scaleX = 1.15,
-        scaleY = 0.28,
-        color = C_WHITE,
-        mode = 0, // 0 = structural billboard, 1 = cable aligned
-        axis = [1, 0, 0],
-        dustPhase = rand() * Math.PI * 2
+        scaleX = 1.45,
+        scaleY = 0.72,
+        color,
+        pivot = [0, 3.2, 0],
+        radial = [1, 0, 0],
+        bloomStart = 6.0,
+        bloomEnd = 10.5,
+        bloomAngle = 0
       }) {
         instances.push({
-          wordIdx: WORD_INDEX[word],
+          langIdx: langIdx % 100,
           startPos,
           targetPos,
           tStart,
@@ -400,238 +425,181 @@
           scaleX,
           scaleY,
           color,
-          mode,
-          axis,
-          dustPhase
+          pivot,
+          radial,
+          bloomStart,
+          bloomEnd,
+          bloomAngle,
+          phase: rand() * Math.PI * 2
         });
       }
 
-      const TOWER_X = [-14, 14];
-      const DECK_Y = 5.4;
-      const DECK_HALF_LEN = 34;
-      const DECK_HALF_W = 2.4;
-      const TOWER_TOP_Y = 19.6;
-
-      // A. Survey Dust / Ambient River Words (0.0s - 2.3s)
-      // Some settle on the riverbanks/water as survey markers, others drift down first
-      for (let i = 0; i < 420; i++) {
-        const x = randRange(-36, 36);
-        const z = randRange(-14, 14);
-        const yTarget = randRange(0.08, 0.35);
-        const w = pick(["load", "span", "foundation", "pier", "concrete", "steel"]);
-        addWord({
-          word: w,
-          startPos: [x + randRange(-2, 2), randRange(16, 30), z + randRange(-2, 2)],
-          targetPos: [x, yTarget, z],
-          tStart: randRange(0.0, 1.3),
-          tEnd: randRange(1.5, 2.5),
-          scaleX: randRange(0.85, 1.25),
-          scaleY: 0.24,
-          color: rand() > 0.4 ? C_CYAN : C_CYAN_SOFT
-        });
+      let langCursor = 0;
+      function nextLang() {
+        return (langCursor++) % 100;
       }
 
-      // B. Foundations (2.1s - 3.4s)
-      TOWER_X.forEach((tx) => {
-        for (let i = 0; i < 240; i++) {
-          const lx = randRange(-2.8, 2.8);
-          const lz = randRange(-3.4, 3.4);
-          const ly = randRange(0.08, 1.35);
-          const hFrac = ly / 1.35;
-          const w = pick(["foundation", "concrete", "compression", "load"]);
-          addWord({
-            word: w,
-            startPos: [tx + lx * 1.4, randRange(14, 24), lz * 1.4],
-            targetPos: [tx + lx, ly, lz],
-            tStart: 2.0 + hFrac * 0.7 + randRange(0, 0.25),
-            tEnd: 2.7 + hFrac * 0.65 + randRange(0, 0.25),
-            scaleX: randRange(0.95, 1.35),
-            scaleY: 0.27,
-            color: rand() > 0.35 ? C_WHITE : C_CYAN
-          });
-        }
-      });
-
-      // C. Piers (3.2s - 4.5s) - twin legs rising from foundation to deck
-      TOWER_X.forEach((tx) => {
-        [-2.0, 2.0].forEach((pz) => {
-          for (let i = 0; i < 150; i++) {
-            const ly = randRange(1.3, DECK_Y);
-            const hFrac = (ly - 1.3) / (DECK_Y - 1.3);
-            const lx = randRange(-0.85, 0.85);
-            const lz = pz + randRange(-0.65, 0.65);
-            const w = pick(["pier", "concrete", "compression", "load"]);
-            addWord({
-              word: w,
-              startPos: [tx + randRange(-3, 3), randRange(15, 26), lz + randRange(-2, 2)],
-              targetPos: [tx + lx, ly, lz],
-              tStart: 3.1 + hFrac * 0.75 + randRange(0, 0.2),
-              tEnd: 3.8 + hFrac * 0.75 + randRange(0, 0.2),
-              scaleX: randRange(0.85, 1.2),
-              scaleY: 0.25,
-              color: rand() > 0.45 ? C_WHITE : C_CYAN
-            });
-          }
-        });
-        // Pier cap crossbeam
-        for (let i = 0; i < 70; i++) {
-          const lz = randRange(-2.6, 2.6);
-          const lx = randRange(-0.9, 0.9);
-          const ly = randRange(DECK_Y - 0.55, DECK_Y - 0.05);
-          addWord({
-            word: pick(["beam", "concrete", "load", "pier"]),
-            startPos: [tx + randRange(-2, 2), randRange(16, 24), lz],
-            targetPos: [tx + lx, ly, lz],
-            tStart: 4.0 + randRange(0, 0.2),
-            tEnd: 4.6 + randRange(0, 0.2),
-            scaleX: 1.0,
-            scaleY: 0.24,
-            color: C_CYAN_BRIGHT
-          });
-        }
-      });
-
-      // D. Towers (4.3s - 6.2s) - A-frame / tapered H-pylons rising above deck
-      TOWER_X.forEach((tx) => {
-        [-1, 1].forEach((side) => {
-          for (let i = 0; i < 230; i++) {
-            const ly = randRange(DECK_Y, TOWER_TOP_Y);
-            const hFrac = (ly - DECK_Y) / (TOWER_TOP_Y - DECK_Y);
-            // Taper inward toward the top
-            const zCenter = side * (2.05 * (1 - hFrac * 0.68));
-            const lx = randRange(-0.62 * (1 - hFrac * 0.35), 0.62 * (1 - hFrac * 0.35));
-            const lz = zCenter + randRange(-0.45, 0.45);
-            const w = pick(["steel", "concrete", "compression", "load", "pier"]);
-            addWord({
-              word: w,
-              startPos: [tx + randRange(-4, 4), randRange(22, 32), zCenter + randRange(-3, 3)],
-              targetPos: [tx + lx, ly, lz],
-              tStart: 4.2 + hFrac * 1.15 + randRange(0, 0.2),
-              tEnd: 5.0 + hFrac * 1.15 + randRange(0, 0.2),
-              scaleX: randRange(0.85, 1.15),
-              scaleY: 0.24,
-              color: rand() > 0.38 ? C_WHITE : C_CYAN
-            });
-          }
-        });
-
-        // Tower upper cross-struts
-        [12.2, 16.4, 19.2].forEach((cy, idx) => {
-          const zSpan = 2.05 * (1 - ((cy - DECK_Y) / (TOWER_TOP_Y - DECK_Y)) * 0.68);
-          for (let i = 0; i < 36; i++) {
-            const lz = randRange(-zSpan, zSpan);
-            const lx = randRange(-0.35, 0.35);
-            addWord({
-              word: pick(["beam", "steel", "compression"]),
-              startPos: [tx, randRange(22, 28), lz],
-              targetPos: [tx + lx, cy + randRange(-0.2, 0.2), lz],
-              tStart: 4.9 + idx * 0.32,
-              tEnd: 5.45 + idx * 0.32,
-              scaleX: 0.9,
-              scaleY: 0.22,
-              color: C_CYAN_BRIGHT
-            });
-          }
-        });
-      });
-
-      // E. Deck (6.0s - 8.7s) - grows outward from both towers & meets in the middle
-      // Distance from nearest tower controls timing so cantilevers grow outward symmetrically!
-      const DECK_COUNT = 1350;
-      for (let i = 0; i < DECK_COUNT; i++) {
-        const x = randRange(-DECK_HALF_LEN, DECK_HALF_LEN);
-        const z = randRange(-DECK_HALF_W, DECK_HALF_W);
-        const isEdgeGirder = Math.abs(z) > DECK_HALF_W * 0.72;
-        const y = isEdgeGirder
-          ? DECK_Y + randRange(-0.18, 0.28)
-          : DECK_Y + randRange(-0.22, 0.14);
-
-        // Distance from nearest tower (0 at tower, ~14 at center, ~20 at outer ends)
-        const distLeft = Math.abs(x - TOWER_X[0]);
-        const distRight = Math.abs(x - TOWER_X[1]);
-        const distFromTower = Math.min(distLeft, distRight);
-        const normDist = Math.min(1, distFromTower / 20.0);
-
-        const w = isEdgeGirder
-          ? pick(["beam", "steel", "span", "tension"])
-          : pick(["concrete", "beam", "span", "load", "steel"]);
-
-        // Spawn from above & slightly toward the tower, snapping into cantilever
+      // A. Ambient Starlight / Pollen Words (0.0s - 2.3s)
+      for (let i = 0; i < 300; i++) {
+        const angle = randRange(0, Math.PI * 2);
+        const radius = randRange(2.5, 11.5);
+        const x = Math.cos(angle) * radius;
+        const z = Math.sin(angle) * radius;
+        const y = randRange(-11.4, 8.5);
         addWord({
-          word: w,
-          startPos: [x + randRange(-1.5, 1.5), DECK_Y + randRange(6, 15), z + randRange(-2, 2)],
+          langIdx: nextLang(),
+          startPos: [x * 1.3, y + randRange(8, 16), z * 1.3],
           targetPos: [x, y, z],
-          tStart: 6.0 + normDist * 1.85 + randRange(0, 0.2),
-          tEnd: 6.65 + normDist * 1.85 + randRange(0, 0.2),
-          scaleX: isEdgeGirder ? randRange(0.95, 1.25) : randRange(0.85, 1.15),
-          scaleY: 0.23,
-          color: isEdgeGirder ? C_CYAN : (rand() > 0.45 ? C_WHITE : C_CYAN_SOFT)
+          tStart: randRange(0.0, 1.3),
+          tEnd: randRange(1.4, 2.5),
+          scaleX: randRange(1.0, 1.4),
+          scaleY: 0.54,
+          color: pickColor(DUST_COLORS)
         });
       }
 
-      // F. Stay Cables (8.6s - 11.3s) - Warm Amber words stretching into place one by one
-      // Semi-harp / fan arrangement on both sides of both towers, front & back planes
-      const cableLines = [];
-      const CABLES_PER_SIDE = 7;
+      // B. Curved 3D Stem (2.0s - 4.3s)
+      const stemCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.2, -11.5, 0),
+        new THREE.Vector3(-0.65, -7.2, 0.35),
+        new THREE.Vector3(0.55, -2.6, -0.25),
+        new THREE.Vector3(-0.2, 1.2, 0.1),
+        new THREE.Vector3(0, 3.2, 0)
+      ]);
 
-      TOWER_X.forEach((tx, tIdx) => {
-        [-1, 1].forEach((dirX) => {
-          for (let c = 0; c < CABLES_PER_SIDE; c++) {
-            const frac = (c + 1) / CABLES_PER_SIDE; // 1/7 .. 1
-            // Anchor on tower: higher cables reach further along deck
-            const anchorY = 12.6 + frac * 6.4;
-            const towerZFrac = (anchorY - DECK_Y) / (TOWER_TOP_Y - DECK_Y);
-            const anchorZAbs = 2.05 * (1 - towerZFrac * 0.68);
+      const STEM_COUNT = 440;
+      for (let i = 0; i < STEM_COUNT; i++) {
+        const u = i / (STEM_COUNT - 1);
+        const pt = stemCurve.getPoint(u);
+        const theta = randRange(0, Math.PI * 2);
+        const r = randRange(0.05, 0.38 * (1 - u * 0.25));
+        addWord({
+          langIdx: nextLang(),
+          startPos: [pt.x + randRange(-3, 3), pt.y - 3 + randRange(-2, 4), pt.z + randRange(-3, 3)],
+          targetPos: [pt.x + Math.cos(theta) * r, pt.y, pt.z + Math.sin(theta) * r],
+          tStart: 1.9 + u * 1.5,
+          tEnd: 2.6 + u * 1.5,
+          scaleX: randRange(1.05, 1.4),
+          scaleY: 0.56,
+          color: pickColor(STEM_GREENS)
+        });
+      }
 
-            // Anchor on deck
-            const deckX = tx + dirX * (2.2 + frac * 11.4);
-            // Keep within deck bounds
-            if (Math.abs(deckX) > DECK_HALF_LEN - 0.6) continue;
+      // C. Two 3D Leaves branching off the stem (3.3s - 5.2s)
+      function buildLeaf(attachU, sideSign, tOffset) {
+        const base = stemCurve.getPoint(attachU);
+        const LEAF_WORDS = 190;
+        for (let i = 0; i < LEAF_WORDS; i++) {
+          const u = rand(); // along leaf length 0..1
+          const v = randRange(-1, 1); // across leaf width
+          // Leaf width profile (pointed almond shape)
+          const halfW = Math.sin(u * Math.PI) * 1.55;
+          const lx = sideSign * (u * 4.6);
+          const ly = Math.sin(u * Math.PI * 0.85) * 1.35 - u * 0.35;
+          const lz = v * halfW;
 
-            // Sequential timing: inner cables first, outer cables later
-            const cableStart = 8.6 + c * 0.28 + tIdx * 0.08;
-            const cableEnd = cableStart + 0.55;
+          // Slight organic cup
+          const cupY = Math.abs(v) * 0.28;
 
-            [-1, 1].forEach((zSide) => {
-              const pTop = new THREE.Vector3(tx, anchorY, zSide * anchorZAbs);
-              const pBot = new THREE.Vector3(deckX, DECK_Y + 0.15, zSide * (DECK_HALF_W - 0.15));
-              const dir = new THREE.Vector3().subVectors(pBot, pTop);
-              const len = dir.length();
-              const unitDir = dir.clone().normalize();
+          addWord({
+            langIdx: nextLang(),
+            startPos: [base.x + lx * 1.2, base.y + randRange(3, 7), base.z + lz * 1.5],
+            targetPos: [base.x + lx, base.y + ly + cupY, base.z + lz],
+            tStart: tOffset + u * 0.85,
+            tEnd: tOffset + 0.65 + u * 0.85,
+            scaleX: randRange(1.0, 1.35),
+            scaleY: 0.52,
+            color: pickColor(STEM_GREENS)
+          });
+        }
+      }
+      buildLeaf(0.38, -1, 3.3);
+      buildLeaf(0.58, 1, 3.7);
 
-              cableLines.push({
-                pTop,
-                pBot,
-                tStart: cableStart,
-                tEnd: cableEnd
-              });
+      // D. Golden Flower Heart / Center (4.8s - 6.2s) - Fibonacci spiral
+      const FLOWER_CENTER_Y = 3.3;
+      const CORE_COUNT = 260;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < CORE_COUNT; i++) {
+        const frac = i / CORE_COUNT;
+        const r = Math.sqrt(frac) * 1.65;
+        const theta = i * goldenAngle;
+        const x = Math.cos(theta) * r;
+        const z = Math.sin(theta) * r;
+        const domeY = Math.cos(frac * Math.PI * 0.5) * 0.75;
 
-              const wordsAlongCable = Math.max(8, Math.floor(len * 1.15));
-              for (let k = 0; k < wordsAlongCable; k++) {
-                const u = (k + 0.5) / wordsAlongCable;
-                const pos = new THREE.Vector3().lerpVectors(pTop, pBot, u);
-                const w = pick(["cable", "tension", "steel", "load"]);
-                // Each word stretches from the tower anchor down to its spot on the cable
-                addWord({
-                  word: w,
-                  startPos: [pTop.x, pTop.y, pTop.z],
-                  targetPos: [pos.x, pos.y, pos.z],
-                  tStart: cableStart + u * 0.25,
-                  tEnd: cableEnd + u * 0.15,
-                  scaleX: 0.92,
-                  scaleY: 0.21,
-                  color: rand() > 0.35 ? C_AMBER_WARM : C_AMBER_GOLD,
-                  mode: 1,
-                  axis: [unitDir.x, unitDir.y, unitDir.z]
-                });
-              }
+        addWord({
+          langIdx: nextLang(),
+          startPos: [x * 3, FLOWER_CENTER_Y + randRange(5, 11), z * 3],
+          targetPos: [x, FLOWER_CENTER_Y + domeY, z],
+          tStart: 4.7 + frac * 0.7,
+          tEnd: 5.4 + frac * 0.7,
+          scaleX: randRange(0.95, 1.25),
+          scaleY: 0.48,
+          color: pickColor(CORE_GOLDS)
+        });
+      }
+
+      // E. 36 Sculpted 3D Petals Blooming Open (5.6s - 11.2s)
+      // Petals start in a closed upright bud and unfurl outward in 3 layers!
+      const PETAL_LAYERS = [
+        { count: 8,  baseR: 1.15, len: 4.2, width: 1.85, bloomAngle: 0.48, tBStart: 6.2, tBEnd: 9.8,  colorBias: 0 },
+        { count: 12, baseR: 1.45, len: 5.4, width: 2.35, bloomAngle: 0.92, tBStart: 5.9, tBEnd: 10.4, colorBias: 1 },
+        { count: 16, baseR: 1.75, len: 6.4, width: 2.75, bloomAngle: 1.32, tBStart: 5.6, tBEnd: 11.0, colorBias: 2 }
+      ];
+
+      PETAL_LAYERS.forEach((layer, lIdx) => {
+        const wordsPerPetal = lIdx === 0 ? 75 : lIdx === 1 ? 85 : 95;
+        for (let p = 0; p < layer.count; p++) {
+          const az = (p / layer.count) * Math.PI * 2 + lIdx * 0.27;
+          const dirX = Math.cos(az);
+          const dirZ = Math.sin(az);
+          const tanX = -dirZ;
+          const tanZ = dirX;
+
+          const pivotX = dirX * layer.baseR * 0.55;
+          const pivotY = FLOWER_CENTER_Y - 0.15;
+          const pivotZ = dirZ * layer.baseR * 0.55;
+
+          for (let k = 0; k < wordsPerPetal; k++) {
+            const u = rand(); // 0 at base -> 1 at petal tip
+            const v = randRange(-1, 1);
+            // Teardrop / rose-petal silhouette
+            const wProfile = Math.sin(Math.pow(u, 0.72) * Math.PI) * layer.width * 0.5;
+            const across = v * wProfile;
+
+            // Upright bud shape BEFORE bloom rotation:
+            // rises upward along +Y, gently curving inward at the tip
+            const budY = pivotY + u * layer.len;
+            const budOut = layer.baseR * 0.4 + Math.sin(u * Math.PI * 0.85) * 0.95 - (v * v) * 0.25;
+
+            const tx = dirX * budOut + tanX * across;
+            const ty = budY;
+            const tz = dirZ * budOut + tanZ * across;
+
+            const col = PETAL_COLORS[(p + k + layer.colorBias) % PETAL_COLORS.length];
+
+            addWord({
+              langIdx: nextLang(),
+              startPos: [tx * 1.6, ty + randRange(5, 11), tz * 1.6],
+              targetPos: [tx, ty, tz],
+              tStart: 5.2 + u * 0.75 + lIdx * 0.15,
+              tEnd: 5.95 + u * 0.75 + lIdx * 0.15,
+              scaleX: randRange(1.15, 1.55),
+              scaleY: 0.58,
+              color: col,
+              pivot: [pivotX, pivotY, pivotZ],
+              radial: [dirX, 0, dirZ],
+              bloomStart: layer.tBStart + (p % 3) * 0.12,
+              bloomEnd: layer.tBEnd + (p % 3) * 0.12,
+              bloomAngle: layer.bloomAngle + randRange(-0.06, 0.06)
             });
           }
-        });
+        }
       });
 
       // ------------------------------------------------------------------
-      // 5. InstancedBufferGeometry + Custom ShaderMaterial (1 Draw Call)
+      // 5. InstancedBufferGeometry + Custom Bloom Shader (1 Draw Call)
       // ------------------------------------------------------------------
       const count = instances.length;
       const baseQuad = new THREE.PlaneBufferGeometry(1, 1);
@@ -646,9 +614,10 @@
       const aTime = new Float32Array(count * 2);
       const aScale = new Float32Array(count * 2);
       const aColor = new Float32Array(count * 3);
-      const aWordIdx = new Float32Array(count);
-      const aMode = new Float32Array(count);
-      const aAxis = new Float32Array(count * 3);
+      const aLangIdx = new Float32Array(count);
+      const aPivot = new Float32Array(count * 3);
+      const aRadial = new Float32Array(count * 3);
+      const aBloom = new Float32Array(count * 3); // x=start, y=end, z=angle
       const aPhase = new Float32Array(count);
 
       for (let i = 0; i < count; i++) {
@@ -671,14 +640,21 @@
         aColor[i * 3 + 1] = d.color.g;
         aColor[i * 3 + 2] = d.color.b;
 
-        aWordIdx[i] = d.wordIdx;
-        aMode[i] = d.mode;
+        aLangIdx[i] = d.langIdx;
 
-        aAxis[i * 3] = d.axis[0];
-        aAxis[i * 3 + 1] = d.axis[1];
-        aAxis[i * 3 + 2] = d.axis[2];
+        aPivot[i * 3] = d.pivot[0];
+        aPivot[i * 3 + 1] = d.pivot[1];
+        aPivot[i * 3 + 2] = d.pivot[2];
 
-        aPhase[i] = d.dustPhase;
+        aRadial[i * 3] = d.radial[0];
+        aRadial[i * 3 + 1] = d.radial[1];
+        aRadial[i * 3 + 2] = d.radial[2];
+
+        aBloom[i * 3] = d.bloomStart;
+        aBloom[i * 3 + 1] = d.bloomEnd;
+        aBloom[i * 3 + 2] = d.bloomAngle;
+
+        aPhase[i] = d.phase;
       }
 
       instGeo.setAttribute("aStartPos", new THREE.InstancedBufferAttribute(aStartPos, 3));
@@ -686,13 +662,12 @@
       instGeo.setAttribute("aTime", new THREE.InstancedBufferAttribute(aTime, 2));
       instGeo.setAttribute("aScale", new THREE.InstancedBufferAttribute(aScale, 2));
       instGeo.setAttribute("aColor", new THREE.InstancedBufferAttribute(aColor, 3));
-      instGeo.setAttribute("aWordIdx", new THREE.InstancedBufferAttribute(aWordIdx, 1));
-      instGeo.setAttribute("aMode", new THREE.InstancedBufferAttribute(aMode, 1));
-      instGeo.setAttribute("aAxis", new THREE.InstancedBufferAttribute(aAxis, 3));
+      instGeo.setAttribute("aLangIdx", new THREE.InstancedBufferAttribute(aLangIdx, 1));
+      instGeo.setAttribute("aPivot", new THREE.InstancedBufferAttribute(aPivot, 3));
+      instGeo.setAttribute("aRadial", new THREE.InstancedBufferAttribute(aRadial, 3));
+      instGeo.setAttribute("aBloom", new THREE.InstancedBufferAttribute(aBloom, 3));
       instGeo.setAttribute("aPhase", new THREE.InstancedBufferAttribute(aPhase, 1));
-
-      // Disable frustum culling on instanced cloud
-      instGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 10, 0), 120);
+      instGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 80);
 
       const wordShaderMat = new THREE.ShaderMaterial({
         uniforms: {
@@ -706,9 +681,10 @@
           attribute vec2 aTime;
           attribute vec2 aScale;
           attribute vec3 aColor;
-          attribute float aWordIdx;
-          attribute float aMode;
-          attribute vec3 aAxis;
+          attribute float aLangIdx;
+          attribute vec3 aPivot;
+          attribute vec3 aRadial;
+          attribute vec3 aBloom;
           attribute float aPhase;
 
           uniform float uTime;
@@ -722,56 +698,58 @@
             return 1.0 - pow(1.0 - x, 3.0);
           }
 
+          float easeInOutSine(float x) {
+            return -(cos(3.14159265 * x) - 1.0) * 0.5;
+          }
+
+          // Rodrigues' rotation around unit axis k by angle theta
+          vec3 rotateAroundAxis(vec3 v, vec3 k, float theta) {
+            float c = cos(theta);
+            float s = sin(theta);
+            return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c);
+          }
+
           void main() {
-            // Map atlas cell (2 cols x 5 rows)
-            float idx = floor(aWordIdx + 0.1);
-            float col = mod(idx, 2.0);
-            float row = floor(idx / 2.0);
-            // CanvasTexture flipY = true by default in Three.js
+            // Map 10x10 atlas cell
+            float idx = floor(aLangIdx + 0.1);
+            float col = mod(idx, 10.0);
+            float row = floor(idx / 10.0);
             vUv = vec2(
-              (col + uv.x) * 0.5,
-              1.0 - ((row + (1.0 - uv.y)) * 0.2)
+              (col + uv.x) * 0.1,
+              1.0 - ((row + (1.0 - uv.y)) * 0.1)
             );
 
-            float t0 = aTime.x;
-            float t1 = aTime.y;
-            float rawP = clamp((uTime - t0) / max(0.001, t1 - t0), 0.0, 1.0);
+            float rawP = clamp((uTime - aTime.x) / max(0.001, aTime.y - aTime.x), 0.0, 1.0);
             float p = easeOutCubic(rawP);
 
-            // Fade in at start of particle's life, fade out at very end of loop
-            float loopFadeOut = 1.0 - smoothstep(uLoop - 0.75, uLoop, uTime);
-            float fadeIn = smoothstep(0.0, 0.22, rawP);
+            float loopFadeOut = 1.0 - smoothstep(uLoop - 0.85, uLoop, uTime);
+            float fadeIn = smoothstep(0.0, 0.25, rawP);
             vAlpha = fadeIn * loopFadeOut;
 
-            // Gentle survey-dust drift before settling
             vec3 pos = mix(aStartPos, aTargetPos, p);
-            float drift = (1.0 - p);
-            pos.x += sin(uTime * 2.2 + aPhase) * 0.35 * drift;
-            pos.z += cos(uTime * 1.9 + aPhase * 1.3) * 0.35 * drift;
 
-            // Subtle breathing shimmer once placed
+            // Apply blooming rotation for petals
+            if (aBloom.z > 0.001) {
+              float bp = clamp((uTime - aBloom.x) / max(0.001, aBloom.y - aBloom.x), 0.0, 1.0);
+              float easedBloom = easeInOutSine(bp);
+              // Tangent axis perpendicular to radial (outward) and up (+Y):
+              // rotating around cross(up, radial) tilts outward from +Y toward radial!
+              vec3 rotAxis = normalize(cross(vec3(0.0, 1.0, 0.0), aRadial));
+              vec3 rel = pos - aPivot;
+              pos = aPivot + rotateAroundAxis(rel, rotAxis, easedBloom * aBloom.z);
+            }
+
+            // Gentle floating sway before settling
+            float drift = 1.0 - p;
+            pos.x += sin(uTime * 2.0 + aPhase) * 0.28 * drift;
+            pos.z += cos(uTime * 1.7 + aPhase * 1.2) * 0.28 * drift;
+
             vColor = aColor;
 
-            // Camera basis vectors from viewMatrix for crisp billboard orientation
+            // Camera-facing crisp micro-labels
             vec3 camRight = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
             vec3 camUp    = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
-
-            vec3 worldVertex;
-            if (aMode > 0.5) {
-              // Cable words: align X along cable direction, face camera on perpendicular axis
-              vec3 cAxis = normalize(aAxis);
-              vec3 toCam = normalize(cameraPosition - pos);
-              vec3 perp = normalize(cross(toCam, cAxis));
-              // Keep word upright relative to camera
-              if (dot(cAxis, camRight) < 0.0) {
-                cAxis = -cAxis;
-                perp = -perp;
-              }
-              worldVertex = pos + cAxis * (position.x * aScale.x) + perp * (position.y * aScale.y);
-            } else {
-              // Structural words: crisp camera-facing micro-labels
-              worldVertex = pos + camRight * (position.x * aScale.x) + camUp * (position.y * aScale.y);
-            }
+            vec3 worldVertex = pos + camRight * (position.x * aScale.x) + camUp * (position.y * aScale.y);
 
             gl_Position = projectionMatrix * viewMatrix * vec4(worldVertex, 1.0);
           }
@@ -800,46 +778,7 @@
       scene.add(wordCloud);
 
       // ------------------------------------------------------------------
-      // 6. Subtle Amber Cable Core Lines (drawn progressively with cables)
-      // ------------------------------------------------------------------
-      const cableLineCount = cableLines.length;
-      const cablePosAttr = new Float32Array(cableLineCount * 2 * 3);
-      const cableLineGeo = new THREE.BufferGeometry();
-      cableLineGeo.setAttribute("position", new THREE.BufferAttribute(cablePosAttr, 3));
-      const cableLineMat = new THREE.LineBasicMaterial({
-        color: 0xffb020,
-        transparent: true,
-        opacity: 0.35
-      });
-      const cableLineMesh = new THREE.LineSegments(cableLineGeo, cableLineMat);
-      cableLineMesh.frustumCulled = false;
-      scene.add(cableLineMesh);
-
-      function updateCableLines(t) {
-        const loopFade = 1 - THREE.MathUtils.smoothstep(t, LOOP_DURATION - 0.75, LOOP_DURATION);
-        cableLineMat.opacity = 0.35 * loopFade;
-        const pos = cableLineGeo.attributes.position.array;
-        for (let i = 0; i < cableLineCount; i++) {
-          const cl = cableLines[i];
-          const p = THREE.MathUtils.clamp((t - cl.tStart) / (cl.tEnd - cl.tStart), 0, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const curX = THREE.MathUtils.lerp(cl.pTop.x, cl.pBot.x, eased);
-          const curY = THREE.MathUtils.lerp(cl.pTop.y, cl.pBot.y, eased);
-          const curZ = THREE.MathUtils.lerp(cl.pTop.z, cl.pBot.z, eased);
-
-          const base = i * 6;
-          pos[base] = cl.pTop.x;
-          pos[base + 1] = cl.pTop.y;
-          pos[base + 2] = cl.pTop.z;
-          pos[base + 3] = curX;
-          pos[base + 4] = curY;
-          pos[base + 5] = curZ;
-        }
-        cableLineGeo.attributes.position.needsUpdate = true;
-      }
-
-      // ------------------------------------------------------------------
-      // 7. Camera Choreography (15.5s loop) & Stage Label
+      // 6. Camera Choreography (16.0s loop)
       // ------------------------------------------------------------------
       const camPos = new THREE.Vector3();
       const camTarget = new THREE.Vector3();
@@ -850,56 +789,48 @@
       }
 
       function updateCamera(t) {
-        if (t < 6.0) {
-          // Stages 1 & 2: Wide blueprint overview watching dust, foundations, piers, towers
-          const p = smoothstep(0, 6.0, t);
+        if (t < 5.5) {
+          // Follow stem & leaves growing upward from the base
+          const p = smoothstep(0, 5.5, t);
           camPos.set(
-            THREE.MathUtils.lerp(-8, 12, p),
-            THREE.MathUtils.lerp(18, 15, p),
-            THREE.MathUtils.lerp(56, 48, p)
+            THREE.MathUtils.lerp(-4, 5, p),
+            THREE.MathUtils.lerp(-6, 3.5, p),
+            THREE.MathUtils.lerp(24, 22, p)
           );
-          camTarget.set(0, THREE.MathUtils.lerp(4, 9.5, p), 0);
-        } else if (t < 8.8) {
-          // Stage 3: Elevated 3/4 view as deck cantilevers meet in the middle
-          const p = smoothstep(6.0, 8.8, t);
-          camPos.set(
-            THREE.MathUtils.lerp(12, 4, p),
-            THREE.MathUtils.lerp(15, 13.5, p),
-            THREE.MathUtils.lerp(48, 42, p)
-          );
-          camTarget.set(0, THREE.MathUtils.lerp(9.5, 6.8, p), 0);
+          camTarget.set(0, THREE.MathUtils.lerp(-6, 1.5, p), 0);
         } else if (t < 11.2) {
-          // Stage 4: Dynamic angle as amber cables stretch into place
-          const p = smoothstep(8.8, 11.2, t);
+          // Orbit gently around the flower head as the 36 petals bloom open
+          const p = smoothstep(5.5, 11.2, t);
+          const angle = THREE.MathUtils.lerp(0.25, Math.PI * 0.85, p);
+          const radius = THREE.MathUtils.lerp(22, 16.5, p);
           camPos.set(
-            THREE.MathUtils.lerp(4, -28, p),
-            THREE.MathUtils.lerp(13.5, 8.2, p),
-            THREE.MathUtils.lerp(42, 12, p)
+            Math.sin(angle) * radius,
+            THREE.MathUtils.lerp(4.5, 9.2, p),
+            Math.cos(angle) * radius
           );
-          camTarget.set(
-            THREE.MathUtils.lerp(0, -4, p),
-            THREE.MathUtils.lerp(6.8, 7.6, p),
-            0
+          camTarget.set(0, THREE.MathUtils.lerp(2.0, 4.2, p), 0);
+        } else if (t < 13.6) {
+          // Swoop close to the petals so individual "I love you" languages are crisp & readable
+          const p = smoothstep(11.2, 13.6, t);
+          const angle = THREE.MathUtils.lerp(Math.PI * 0.85, Math.PI * 1.35, p);
+          const radius = THREE.MathUtils.lerp(16.5, 10.5, Math.sin(p * Math.PI));
+          camPos.set(
+            Math.sin(angle) * radius,
+            THREE.MathUtils.lerp(9.2, 7.0, p),
+            Math.cos(angle) * radius
           );
-        } else if (t < 13.1) {
-          // Stage 5a: Fly along the deck! Close enough to read individual words clearly
-          const p = smoothstep(11.2, 13.1, t);
-          const xFly = THREE.MathUtils.lerp(-28, 22, p);
-          camPos.set(xFly, 6.75 + Math.sin(p * Math.PI) * 0.45, 0.35);
-          camTarget.set(xFly + 14, 7.2, 0);
+          camTarget.set(0, 4.2, 0);
         } else {
-          // Stage 5b: Pull back to reveal the full completed cable-stayed bridge
-          const p = smoothstep(13.1, 14.9, t);
+          // Pull back to show the full blooming flower with stem & leaves
+          const p = smoothstep(13.6, 15.5, t);
+          const angle = THREE.MathUtils.lerp(Math.PI * 1.35, Math.PI * 2.0, p);
+          const radius = THREE.MathUtils.lerp(16.5, 31.0, p);
           camPos.set(
-            THREE.MathUtils.lerp(22, 14, p),
-            THREE.MathUtils.lerp(6.75, 19, p),
-            THREE.MathUtils.lerp(0.35, 58, p)
+            Math.sin(angle) * radius,
+            THREE.MathUtils.lerp(7.0, 2.5, p),
+            Math.cos(angle) * radius
           );
-          camTarget.set(
-            THREE.MathUtils.lerp(36, 0, p),
-            THREE.MathUtils.lerp(7.2, 8.5, p),
-            0
-          );
+          camTarget.set(0, THREE.MathUtils.lerp(4.2, -1.8, p), 0);
         }
 
         camera.position.copy(camPos);
@@ -907,35 +838,41 @@
       }
 
       let lastStage = "";
-      function updateStageUI(t) {
+      let lastLangIdx = -1;
+      function updateUI(t) {
         let label = "";
         if (t < 2.2) {
-          label = "STAGE 01 // SURVEY DUST & RIVER DATUM";
-        } else if (t < 3.4) {
-          label = "STAGE 02A // RIVERBED FOUNDATIONS";
+          label = "STAGE 01 // STARLIGHT & POLLEN DUST";
         } else if (t < 4.5) {
-          label = "STAGE 02B // SUBSTRUCTURE PIERS";
-        } else if (t < 6.1) {
-          label = "STAGE 02C // PYLON TOWERS";
-        } else if (t < 8.7) {
-          label = "STAGE 03 // CANTILEVER DECK SPAN";
+          label = "STAGE 02 // GROWING STEM & LEAVES";
+        } else if (t < 6.0) {
+          label = "STAGE 03 // GOLDEN HEART FORMATION";
         } else if (t < 11.2) {
-          label = "STAGE 04 // STAY CABLE TENSIONING";
-        } else if (t < 13.1) {
-          label = "STAGE 05 // DECK FLYTHROUGH";
+          label = "STAGE 04 // PETALS BLOOMING IN 100 LANGUAGES";
+        } else if (t < 13.6) {
+          label = "STAGE 05 // CLOSE-UP PETAL VIEW";
         } else {
-          label = "STAGE 05 // FULL BRIDGE ELEVATION";
+          label = "STAGE 05 // FULL BLOOMING FLOWER";
         }
 
         if (label !== lastStage) {
           stageLineEl.textContent = label;
           lastStage = label;
         }
+
+        // Cycle through the 100 languages in the spotlight line
+        const langIdx = Math.floor(t * 2.2) % LANGUAGES.length;
+        if (langIdx !== lastLangIdx) {
+          const [lang, phrase] = LANGUAGES[langIdx];
+          langSpotlightEl.textContent = `${lang} — ${phrase}`;
+          lastLangIdx = langIdx;
+        }
+
         progressFillEl.style.width = ((t / LOOP_DURATION) * 100).toFixed(1) + "%";
       }
 
       // ------------------------------------------------------------------
-      // 8. Animation Loop
+      // 7. Animation Loop & Website Controls
       // ------------------------------------------------------------------
       const clock = new THREE.Clock();
       let elapsed = 0;
@@ -953,13 +890,6 @@
         btnToggle.textContent = "Pause";
       });
 
-      // Subtle river shimmer
-      const riverPos = riverGeo.attributes.position;
-      const riverBaseY = new Float32Array(riverPos.count);
-      for (let i = 0; i < riverPos.count; i++) {
-        riverBaseY[i] = riverPos.getY(i);
-      }
-
       function animate() {
         requestAnimationFrame(animate);
         const dt = Math.min(clock.getDelta(), 0.05);
@@ -968,21 +898,8 @@
         }
 
         wordShaderMat.uniforms.uTime.value = elapsed;
-        updateCableLines(elapsed);
         updateCamera(elapsed);
-        updateStageUI(elapsed);
-
-        // Gentle river grid wave
-        for (let i = 0; i < riverPos.count; i++) {
-          const rx = riverPos.getX(i);
-          const rz = riverPos.getZ(i);
-          riverPos.setY(
-            i,
-            riverBaseY[i] + Math.sin(rx * 0.25 + elapsed * 1.4) * 0.05 + Math.cos(rz * 0.3 + elapsed * 1.1) * 0.04
-          );
-        }
-        riverPos.needsUpdate = true;
-
+        updateUI(elapsed);
         renderer.render(scene, camera);
       }
 
