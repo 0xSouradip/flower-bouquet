@@ -59,6 +59,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
     }
 
     canvas {
@@ -171,6 +177,14 @@
       color: #ffffff;
       background: rgba(45, 16, 68, 0.85);
     }
+
+    #interaction-hint {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(251, 207, 232, 0.55);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -189,9 +203,11 @@
         <div id="progress-fill"></div>
       </div>
       <div id="web-controls">
+        <button id="btn-mode" class="ctrl-btn" type="button">Explore</button>
         <button id="btn-toggle" class="ctrl-btn" type="button">Pause</button>
         <button id="btn-replay" class="ctrl-btn" type="button">Replay</button>
       </div>
+      <div id="interaction-hint">Drag to rotate &middot; Scroll or pinch to zoom</div>
     </footer>
   </div>
 
@@ -540,12 +556,12 @@
         });
       }
 
-      // E. 36 Sculpted 3D Petals Blooming Open (5.6s - 11.2s)
-      // Petals start in a closed upright bud and unfurl outward in 3 layers!
+      // E. 36 Sculpted 3D Petals Blooming Fully Open (5.2s - 9.8s)
+      // Petals start in a closed upright bud and unfurl wide open in 3 layers!
       const PETAL_LAYERS = [
-        { count: 8,  baseR: 1.15, len: 4.2, width: 1.85, bloomAngle: 0.48, tBStart: 6.2, tBEnd: 9.8,  colorBias: 0 },
-        { count: 12, baseR: 1.45, len: 5.4, width: 2.35, bloomAngle: 0.92, tBStart: 5.9, tBEnd: 10.4, colorBias: 1 },
-        { count: 16, baseR: 1.75, len: 6.4, width: 2.75, bloomAngle: 1.32, tBStart: 5.6, tBEnd: 11.0, colorBias: 2 }
+        { count: 8,  baseR: 1.15, len: 4.3, width: 1.95, bloomAngle: 0.82, tBStart: 5.8, tBEnd: 8.8, colorBias: 0 },
+        { count: 12, baseR: 1.45, len: 5.5, width: 2.45, bloomAngle: 1.32, tBStart: 5.5, tBEnd: 9.2, colorBias: 1 },
+        { count: 16, baseR: 1.75, len: 6.6, width: 2.90, bloomAngle: 1.82, tBStart: 5.2, tBEnd: 9.6, colorBias: 2 }
       ];
 
       PETAL_LAYERS.forEach((layer, lIdx) => {
@@ -872,33 +888,200 @@
       }
 
       // ------------------------------------------------------------------
-      // 7. Animation Loop & Website Controls
+      // 7. Interactive Orbit, Zoom & Pan + Animation Loop
       // ------------------------------------------------------------------
       const clock = new THREE.Clock();
       let elapsed = 0;
       let isPaused = false;
+      let isManualCamera = false;
 
+      // Spherical camera state for smooth damped mouse & touch exploration
+      const orbit = {
+        theta: 0,
+        phi: Math.PI * 0.42,
+        radius: 26,
+        target: new THREE.Vector3(0, 1.5, 0),
+        dTheta: 0,
+        dPhi: 0,
+        dRadius: 0,
+        dTarget: new THREE.Vector3()
+      };
+
+      function syncOrbitFromCamera() {
+        const offset = new THREE.Vector3().subVectors(camera.position, camTarget);
+        const r = Math.max(3.2, offset.length());
+        orbit.radius = r;
+        orbit.theta = Math.atan2(offset.x, offset.z);
+        orbit.phi = THREE.MathUtils.clamp(Math.acos(THREE.MathUtils.clamp(offset.y / r, -1, 1)), 0.12, Math.PI - 0.12);
+        orbit.target.copy(camTarget);
+        orbit.dTheta = 0;
+        orbit.dPhi = 0;
+        orbit.dRadius = 0;
+        orbit.dTarget.set(0, 0, 0);
+      }
+
+      const btnMode = document.getElementById("btn-mode");
       const btnToggle = document.getElementById("btn-toggle");
       const btnReplay = document.getElementById("btn-replay");
+
+      function enterExploreMode() {
+        if (!isManualCamera) {
+          syncOrbitFromCamera();
+          isManualCamera = true;
+          btnMode.textContent = "Auto Tour";
+        }
+      }
+
+      function enterAutoMode() {
+        isManualCamera = false;
+        btnMode.textContent = "Explore";
+      }
+
+      btnMode.addEventListener("click", () => {
+        if (isManualCamera) {
+          enterAutoMode();
+        } else {
+          enterExploreMode();
+        }
+      });
+
       btnToggle.addEventListener("click", () => {
         isPaused = !isPaused;
         btnToggle.textContent = isPaused ? "Play" : "Pause";
       });
+
       btnReplay.addEventListener("click", () => {
         elapsed = 0;
         isPaused = false;
         btnToggle.textContent = "Pause";
+        enterAutoMode();
       });
+
+      // Pointer & multi-touch controls (Desktop mouse + Mobile touch/pinch)
+      const pointers = new Map();
+      let lastPinchDist = 0;
+      let lastPinchMid = null;
+
+      function getPinchInfo() {
+        const pts = Array.from(pointers.values());
+        const dx = pts[0].x - pts[1].x;
+        const dy = pts[0].y - pts[1].y;
+        return {
+          dist: Math.hypot(dx, dy),
+          midX: (pts[0].x + pts[1].x) * 0.5,
+          midY: (pts[0].y + pts[1].y) * 0.5
+        };
+      }
+
+      function panCamera(dx, dy) {
+        const panSpeed = orbit.radius * 0.0014;
+        const forward = new THREE.Vector3();
+        camera.getWorldDirection(forward);
+        const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+        const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+        orbit.dTarget.addScaledVector(right, -dx * panSpeed);
+        orbit.dTarget.addScaledVector(up, dy * panSpeed);
+      }
+
+      const domEl = renderer.domElement;
+      domEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      domEl.addEventListener("pointerdown", (e) => {
+        enterExploreMode();
+        domEl.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: e.button });
+        if (pointers.size === 2) {
+          const info = getPinchInfo();
+          lastPinchDist = info.dist;
+          lastPinchMid = { x: info.midX, y: info.midY };
+        }
+      });
+
+      domEl.addEventListener("pointermove", (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        const prev = pointers.get(e.pointerId);
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: prev.button });
+
+        if (pointers.size === 1) {
+          if (prev.button === 2 || e.shiftKey) {
+            panCamera(dx, dy);
+          } else {
+            orbit.dTheta -= dx * 0.0065;
+            orbit.dPhi -= dy * 0.0065;
+          }
+        } else if (pointers.size === 2) {
+          const info = getPinchInfo();
+          if (lastPinchDist > 0) {
+            const zoomDelta = (lastPinchDist - info.dist) * 0.065;
+            orbit.dRadius += zoomDelta;
+          }
+          if (lastPinchMid) {
+            panCamera(info.midX - lastPinchMid.x, info.midY - lastPinchMid.y);
+          }
+          lastPinchDist = info.dist;
+          lastPinchMid = { x: info.midX, y: info.midY };
+        }
+      });
+
+      function onPointerEnd(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) {
+          lastPinchDist = 0;
+          lastPinchMid = null;
+        }
+      }
+      domEl.addEventListener("pointerup", onPointerEnd);
+      domEl.addEventListener("pointercancel", onPointerEnd);
+
+      domEl.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        enterExploreMode();
+        orbit.dRadius += e.deltaY * 0.018;
+      }, { passive: false });
+
+      function applyManualCamera() {
+        orbit.theta += orbit.dTheta;
+        orbit.phi = THREE.MathUtils.clamp(orbit.phi + orbit.dPhi, 0.12, Math.PI - 0.12);
+        orbit.radius = THREE.MathUtils.clamp(orbit.radius + orbit.dRadius, 3.2, 52);
+        orbit.target.add(orbit.dTarget);
+
+        // Smooth damping
+        orbit.dTheta *= 0.86;
+        orbit.dPhi *= 0.86;
+        orbit.dRadius *= 0.82;
+        orbit.dTarget.multiplyScalar(0.84);
+
+        const sinPhi = Math.sin(orbit.phi);
+        camera.position.set(
+          orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta),
+          orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+          orbit.target.z + orbit.radius * sinPhi * Math.cos(orbit.theta)
+        );
+        camera.lookAt(orbit.target);
+      }
 
       function animate() {
         requestAnimationFrame(animate);
         const dt = Math.min(clock.getDelta(), 0.05);
         if (!isPaused) {
-          elapsed = (elapsed + dt) % LOOP_DURATION;
+          if (isManualCamera) {
+            // Advance to full bloom (11.5s) and hold there while user explores every language
+            if (elapsed < 11.5) {
+              elapsed = Math.min(11.5, elapsed + dt * 2.2);
+            }
+          } else {
+            elapsed = (elapsed + dt) % LOOP_DURATION;
+          }
         }
 
         wordShaderMat.uniforms.uTime.value = elapsed;
-        updateCamera(elapsed);
+        if (isManualCamera) {
+          applyManualCamera();
+        } else {
+          updateCamera(elapsed);
+        }
         updateUI(elapsed);
         renderer.render(scene, camera);
       }
