@@ -534,84 +534,119 @@
       buildLeaf(0.38, -1, 3.3);
       buildLeaf(0.58, 1, 3.7);
 
-      // D. Golden Flower Heart / Center (4.8s - 6.2s) - Fibonacci spiral
+      // D. Deep Plum-Rose Inner Heart (4.7s - 6.0s) - tightly cupped center petals
       const FLOWER_CENTER_Y = 3.3;
-      const CORE_COUNT = 260;
-      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-      for (let i = 0; i < CORE_COUNT; i++) {
-        const frac = i / CORE_COUNT;
-        const r = Math.sqrt(frac) * 1.65;
-        const theta = i * goldenAngle;
-        const x = Math.cos(theta) * r;
-        const z = Math.sin(theta) * r;
-        const domeY = Math.cos(frac * Math.PI * 0.5) * 0.75;
+      const HEART_PETALS = 5;
+      for (let p = 0; p < HEART_PETALS; p++) {
+        const az = (p / HEART_PETALS) * Math.PI * 2 + 0.3;
+        const dirX = Math.cos(az);
+        const dirZ = Math.sin(az);
+        const tanX = -dirZ;
+        const tanZ = dirX;
+        const pivotX = dirX * 0.25;
+        const pivotY = FLOWER_CENTER_Y;
+        const pivotZ = dirZ * 0.25;
 
-        addWord({
-          langIdx: nextLang(),
-          startPos: [x * 3, FLOWER_CENTER_Y + randRange(5, 11), z * 3],
-          targetPos: [x, FLOWER_CENTER_Y + domeY, z],
-          tStart: 4.7 + frac * 0.7,
-          tEnd: 5.4 + frac * 0.7,
-          scaleX: randRange(0.95, 1.25),
-          scaleY: 0.48,
-          color: pickColor(CORE_GOLDS)
-        });
+        for (let k = 0; k < 55; k++) {
+          const u = rand();
+          const v = randRange(-1, 1);
+          const wProfile = Math.sin(Math.pow(u, 0.55) * Math.PI * 0.92) * 1.15;
+          const across = v * wProfile;
+          const budY = pivotY + u * 2.15;
+          const budOut = 0.28 + Math.sin(u * Math.PI * 0.78) * 0.68 - (v * v) * 0.22;
+
+          const shade = u * 0.75 + (1 - Math.abs(v)) * 0.25;
+          const col = new THREE.Color().setHSL(
+            0.915 + randRange(-0.015, 0.015),
+            0.68,
+            0.18 + shade * 0.24
+          );
+
+          addWord({
+            langIdx: nextLang(),
+            startPos: [dirX * 2.5, budY + randRange(4, 9), dirZ * 2.5],
+            targetPos: [dirX * budOut + tanX * across, budY, dirZ * budOut + tanZ * across],
+            tStart: 4.7 + u * 0.65,
+            tEnd: 5.4 + u * 0.65,
+            scaleX: randRange(0.85, 1.1),
+            scaleY: 0.42,
+            color: col,
+            pivot: [pivotX, pivotY, pivotZ],
+            radial: [dirX, 0, dirZ],
+            bloomStart: 5.8,
+            bloomEnd: 8.6,
+            bloomAngle: 0.28 + randRange(-0.04, 0.04)
+          });
+        }
       }
 
-      // E. 36 Sculpted 3D Petals Blooming Fully Open (5.2s - 9.8s)
-      // Petals start in a closed upright bud and unfurl wide open in 3 layers!
+      // E. Layered Broad Rounded Rose / Camellia Petals (5.2s - 9.8s)
+      // Matches the lush, overlapping, wide-cupped velvety magenta-rose flower
       const PETAL_LAYERS = [
-        { count: 8,  baseR: 1.15, len: 4.3, width: 1.95, bloomAngle: 0.82, tBStart: 5.8, tBEnd: 8.8, colorBias: 0 },
-        { count: 12, baseR: 1.45, len: 5.5, width: 2.45, bloomAngle: 1.32, tBStart: 5.5, tBEnd: 9.2, colorBias: 1 },
-        { count: 16, baseR: 1.75, len: 6.6, width: 2.90, bloomAngle: 1.82, tBStart: 5.2, tBEnd: 9.6, colorBias: 2 }
+        { count: 6,  baseR: 0.55, len: 2.8, width: 2.5, words: 120, bloomAngle: 0.46, tBStart: 5.8, tBEnd: 8.6 },
+        { count: 7,  baseR: 0.85, len: 3.8, width: 3.6, words: 155, bloomAngle: 0.82, tBStart: 5.6, tBEnd: 9.0 },
+        { count: 8,  baseR: 1.15, len: 4.8, width: 4.7, words: 185, bloomAngle: 1.18, tBStart: 5.4, tBEnd: 9.4 },
+        { count: 9,  baseR: 1.45, len: 5.8, width: 5.7, words: 215, bloomAngle: 1.54, tBStart: 5.2, tBEnd: 9.8 }
       ];
 
       PETAL_LAYERS.forEach((layer, lIdx) => {
-        const wordsPerPetal = lIdx === 0 ? 75 : lIdx === 1 ? 85 : 95;
         for (let p = 0; p < layer.count; p++) {
-          const az = (p / layer.count) * Math.PI * 2 + lIdx * 0.27;
+          const az = (p / layer.count) * Math.PI * 2 + lIdx * 0.44 + randRange(-0.05, 0.05);
           const dirX = Math.cos(az);
           const dirZ = Math.sin(az);
           const tanX = -dirZ;
           const tanZ = dirX;
 
           const pivotX = dirX * layer.baseR * 0.55;
-          const pivotY = FLOWER_CENTER_Y - 0.15;
+          const pivotY = FLOWER_CENTER_Y - 0.12 - lIdx * 0.08;
           const pivotZ = dirZ * layer.baseR * 0.55;
 
-          for (let k = 0; k < wordsPerPetal; k++) {
-            const u = rand(); // 0 at base -> 1 at petal tip
-            const v = randRange(-1, 1);
-            // Teardrop / rose-petal silhouette
-            const wProfile = Math.sin(Math.pow(u, 0.72) * Math.PI) * layer.width * 0.5;
-            const across = v * wProfile;
+          // Structured radial-row sampling + slight jitter for dense velvety look
+          const cols = Math.max(8, Math.round(Math.sqrt(layer.words * 1.1)));
+          const rows = Math.max(8, Math.round(layer.words / cols));
 
-            // Upright bud shape BEFORE bloom rotation:
-            // rises upward along +Y, gently curving inward at the tip
-            const budY = pivotY + u * layer.len;
-            const budOut = layer.baseR * 0.4 + Math.sin(u * Math.PI * 0.85) * 0.95 - (v * v) * 0.25;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const u = THREE.MathUtils.clamp((r + 0.15 + rand() * 0.7) / rows, 0.02, 0.99);
+              const v = THREE.MathUtils.clamp(((c + 0.15 + rand() * 0.7) / cols) * 2 - 1, -1, 1);
 
-            const tx = dirX * budOut + tanX * across;
-            const ty = budY;
-            const tz = dirZ * budOut + tanZ * across;
+              // Broad rounded fan/camellia petal silhouette
+              const roundEdge = Math.pow(Math.sin(Math.pow(u, 0.52) * Math.PI * 0.93), 0.68);
+              const wProfile = roundEdge * layer.width * 0.5;
+              const across = v * wProfile;
 
-            const col = PETAL_COLORS[(p + k + layer.colorBias) % PETAL_COLORS.length];
+              // Cupped 3D bowl curvature (edges curl gently inward/upward)
+              const cup = (v * v) * 0.48 * u;
+              const budY = pivotY + u * layer.len;
+              const budOut = layer.baseR * 0.38 + Math.sin(u * Math.PI * 0.8) * 0.85 - cup;
 
-            addWord({
-              langIdx: nextLang(),
-              startPos: [tx * 1.6, ty + randRange(5, 11), tz * 1.6],
-              targetPos: [tx, ty, tz],
-              tStart: 5.2 + u * 0.75 + lIdx * 0.15,
-              tEnd: 5.95 + u * 0.75 + lIdx * 0.15,
-              scaleX: randRange(1.15, 1.55),
-              scaleY: 0.58,
-              color: col,
-              pivot: [pivotX, pivotY, pivotZ],
-              radial: [dirX, 0, dirZ],
-              bloomStart: layer.tBStart + (p % 3) * 0.12,
-              bloomEnd: layer.tBEnd + (p % 3) * 0.12,
-              bloomAngle: layer.bloomAngle + randRange(-0.06, 0.06)
-            });
+              const tx = dirX * budOut + tanX * across;
+              const ty = budY;
+              const tz = dirZ * budOut + tanZ * across;
+
+              // Velvety plum-to-orchid-pink gradient (darker at base & inner folds, brighter on outer rim)
+              const rimGlow = Math.pow(u, 0.85);
+              const stripe = 0.92 + Math.sin(v * 18.0 + p) * 0.08;
+              const lightness = THREE.MathUtils.clamp((0.17 + rimGlow * 0.44 + lIdx * 0.03) * stripe, 0.14, 0.74);
+              const saturation = THREE.MathUtils.lerp(0.72, 0.62, rimGlow);
+              const col = new THREE.Color().setHSL(0.918 + randRange(-0.012, 0.012), saturation, lightness);
+
+              addWord({
+                langIdx: nextLang(),
+                startPos: [tx * 1.55, ty + randRange(5, 10), tz * 1.55],
+                targetPos: [tx, ty, tz],
+                tStart: 5.1 + u * 0.7 + lIdx * 0.14,
+                tEnd: 5.85 + u * 0.7 + lIdx * 0.14,
+                scaleX: randRange(1.05, 1.38),
+                scaleY: 0.48,
+                color: col,
+                pivot: [pivotX, pivotY, pivotZ],
+                radial: [dirX, 0, dirZ],
+                bloomStart: layer.tBStart + (p % 3) * 0.1,
+                bloomEnd: layer.tBEnd + (p % 3) * 0.1,
+                bloomAngle: layer.bloomAngle + randRange(-0.05, 0.05)
+              });
+            }
           }
         }
       });
