@@ -203,6 +203,8 @@
         <div id="progress-fill"></div>
       </div>
       <div id="web-controls">
+        <button id="btn-zoom-in" class="ctrl-btn" type="button" title="Zoom In">+</button>
+        <button id="btn-zoom-out" class="ctrl-btn" type="button" title="Zoom Out">&minus;</button>
         <button id="btn-mode" class="ctrl-btn" type="button">Explore</button>
         <button id="btn-toggle" class="ctrl-btn" type="button">Pause</button>
         <button id="btn-replay" class="ctrl-btn" type="button">Replay</button>
@@ -849,7 +851,11 @@
           camTarget.set(0, THREE.MathUtils.lerp(4.2, -1.8, p), 0);
         }
 
-        camera.position.copy(camPos);
+        camera.position.set(
+          camPos.x + hoverX * 0.6,
+          camPos.y - hoverY * 0.6,
+          camPos.z
+        );
         camera.lookAt(camTarget);
       }
 
@@ -920,9 +926,21 @@
         orbit.dTarget.set(0, 0, 0);
       }
 
+      const btnZoomIn = document.getElementById("btn-zoom-in");
+      const btnZoomOut = document.getElementById("btn-zoom-out");
       const btnMode = document.getElementById("btn-mode");
       const btnToggle = document.getElementById("btn-toggle");
       const btnReplay = document.getElementById("btn-replay");
+
+      btnZoomIn.addEventListener("click", () => {
+        enterExploreMode();
+        orbit.dRadius -= 3.2;
+      });
+
+      btnZoomOut.addEventListener("click", () => {
+        enterExploreMode();
+        orbit.dRadius += 3.2;
+      });
 
       function enterExploreMode() {
         if (!isManualCamera) {
@@ -983,12 +1001,16 @@
         orbit.dTarget.addScaledVector(up, dy * panSpeed);
       }
 
-      const domEl = renderer.domElement;
-      domEl.addEventListener("contextmenu", (e) => e.preventDefault());
+      const frameEl = document.getElementById("viewport-frame");
+      let hoverX = 0;
+      let hoverY = 0;
 
-      domEl.addEventListener("pointerdown", (e) => {
+      frameEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      frameEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("#web-controls")) return;
         enterExploreMode();
-        domEl.setPointerCapture(e.pointerId);
+        try { frameEl.setPointerCapture(e.pointerId); } catch (_) {}
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: e.button });
         if (pointers.size === 2) {
           const info = getPinchInfo();
@@ -997,7 +1019,11 @@
         }
       });
 
-      domEl.addEventListener("pointermove", (e) => {
+      window.addEventListener("pointermove", (e) => {
+        // Gentle cursor parallax even without clicking
+        hoverX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        hoverY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+
         if (!pointers.has(e.pointerId)) return;
         const prev = pointers.get(e.pointerId);
         const dx = e.clientX - prev.x;
@@ -1008,13 +1034,13 @@
           if (prev.button === 2 || e.shiftKey) {
             panCamera(dx, dy);
           } else {
-            orbit.dTheta -= dx * 0.0065;
-            orbit.dPhi -= dy * 0.0065;
+            orbit.dTheta -= dx * 0.0075;
+            orbit.dPhi -= dy * 0.0075;
           }
         } else if (pointers.size === 2) {
           const info = getPinchInfo();
           if (lastPinchDist > 0) {
-            const zoomDelta = (lastPinchDist - info.dist) * 0.065;
+            const zoomDelta = (lastPinchDist - info.dist) * 0.075;
             orbit.dRadius += zoomDelta;
           }
           if (lastPinchMid) {
@@ -1032,19 +1058,19 @@
           lastPinchMid = null;
         }
       }
-      domEl.addEventListener("pointerup", onPointerEnd);
-      domEl.addEventListener("pointercancel", onPointerEnd);
+      window.addEventListener("pointerup", onPointerEnd);
+      window.addEventListener("pointercancel", onPointerEnd);
 
-      domEl.addEventListener("wheel", (e) => {
+      window.addEventListener("wheel", (e) => {
         e.preventDefault();
         enterExploreMode();
-        orbit.dRadius += e.deltaY * 0.018;
+        orbit.dRadius += e.deltaY * 0.02;
       }, { passive: false });
 
       function applyManualCamera() {
         orbit.theta += orbit.dTheta;
         orbit.phi = THREE.MathUtils.clamp(orbit.phi + orbit.dPhi, 0.12, Math.PI - 0.12);
-        orbit.radius = THREE.MathUtils.clamp(orbit.radius + orbit.dRadius, 3.2, 52);
+        orbit.radius = THREE.MathUtils.clamp(orbit.radius + orbit.dRadius, 2.5, 55);
         orbit.target.add(orbit.dTarget);
 
         // Smooth damping
@@ -1055,8 +1081,8 @@
 
         const sinPhi = Math.sin(orbit.phi);
         camera.position.set(
-          orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta),
-          orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+          orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta) + hoverX * 0.35,
+          orbit.target.y + orbit.radius * Math.cos(orbit.phi) - hoverY * 0.35,
           orbit.target.z + orbit.radius * sinPhi * Math.cos(orbit.theta)
         );
         camera.lookAt(orbit.target);
