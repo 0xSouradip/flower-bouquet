@@ -534,122 +534,199 @@
       buildLeaf(0.38, -1, 3.3);
       buildLeaf(0.58, 1, 3.7);
 
-      // D. Deep Plum-Rose Inner Heart (4.7s - 6.0s) - tightly cupped center petals
+      // D & E. 3D Sculpted Word-Ribbed Rose / Camellia Flower Head (4.7s - 9.8s)
+      // Matches the reference photo: solid overlapping rounded petals with fine
+      // radial "I love you" word stripes in 100 languages over deep plum-magenta velvet.
       const FLOWER_CENTER_Y = 3.3;
-      const HEART_PETALS = 5;
-      for (let p = 0; p < HEART_PETALS; p++) {
-        const az = (p / HEART_PETALS) * Math.PI * 2 + 0.3;
-        const dirX = Math.cos(az);
-        const dirZ = Math.sin(az);
-        const tanX = -dirZ;
-        const tanZ = dirX;
-        const pivotX = dirX * 0.25;
-        const pivotY = FLOWER_CENTER_Y;
-        const pivotZ = dirZ * 0.25;
 
-        for (let k = 0; k < 55; k++) {
-          const u = rand();
-          const v = randRange(-1, 1);
-          const wProfile = Math.sin(Math.pow(u, 0.55) * Math.PI * 0.92) * 1.15;
-          const across = v * wProfile;
-          const budY = pivotY + u * 2.15;
-          const budOut = 0.28 + Math.sin(u * Math.PI * 0.78) * 0.68 - (v * v) * 0.22;
+      const ambientLight = new THREE.AmbientLight(0xffd6e7, 0.72);
+      scene.add(ambientLight);
+      const keyLight = new THREE.DirectionalLight(0xffeaf4, 0.95);
+      keyLight.position.set(8, 18, 14);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0xff80b5, 0.45);
+      rimLight.position.set(-10, 6, -12);
+      scene.add(rimLight);
 
-          const shade = u * 0.75 + (1 - Math.abs(v)) * 0.25;
-          const col = new THREE.Color().setHSL(
-            0.915 + randRange(-0.015, 0.015),
-            0.68,
-            0.18 + shade * 0.24
-          );
+      function createPetalWordTexture() {
+        const size = 1536;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
 
-          addWord({
-            langIdx: nextLang(),
-            startPos: [dirX * 2.5, budY + randRange(4, 9), dirZ * 2.5],
-            targetPos: [dirX * budOut + tanX * across, budY, dirZ * budOut + tanZ * across],
-            tStart: 4.7 + u * 0.65,
-            tEnd: 5.4 + u * 0.65,
-            scaleX: randRange(0.85, 1.1),
-            scaleY: 0.42,
-            color: col,
-            pivot: [pivotX, pivotY, pivotZ],
-            radial: [dirX, 0, dirZ],
-            bloomStart: 5.8,
-            bloomEnd: 8.6,
-            bloomAngle: 0.28 + randRange(-0.04, 0.04)
-          });
-        }
-      }
+        // Deep plum-to-rose velvet gradient (base -> mid -> lit rim)
+        const grad = ctx.createLinearGradient(0, size, 0, 0);
+        grad.addColorStop(0.0, "#240312");
+        grad.addColorStop(0.28, "#4c0a29");
+        grad.addColorStop(0.65, "#871f52");
+        grad.addColorStop(0.90, "#b9467e");
+        grad.addColorStop(0.96, "#cf689b");
+        grad.addColorStop(1.0, "#3b071e");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
 
-      // E. Layered Broad Rounded Rose / Camellia Petals (5.2s - 9.8s)
-      // Matches the lush, overlapping, wide-cupped velvety magenta-rose flower
-      const PETAL_LAYERS = [
-        { count: 6,  baseR: 0.55, len: 2.8, width: 2.5, words: 120, bloomAngle: 0.46, tBStart: 5.8, tBEnd: 8.6 },
-        { count: 7,  baseR: 0.85, len: 3.8, width: 3.6, words: 155, bloomAngle: 0.82, tBStart: 5.6, tBEnd: 9.0 },
-        { count: 8,  baseR: 1.15, len: 4.8, width: 4.7, words: 185, bloomAngle: 1.18, tBStart: 5.4, tBEnd: 9.4 },
-        { count: 9,  baseR: 1.45, len: 5.8, width: 5.7, words: 215, bloomAngle: 1.54, tBStart: 5.2, tBEnd: 9.8 }
-      ];
+        // Dark vignette along left/right petal edges for crisp layered separation
+        const sideGrad = ctx.createLinearGradient(0, 0, size, 0);
+        sideGrad.addColorStop(0.0, "rgba(25, 2, 12, 0.78)");
+        sideGrad.addColorStop(0.12, "rgba(25, 2, 12, 0.0)");
+        sideGrad.addColorStop(0.88, "rgba(25, 2, 12, 0.0)");
+        sideGrad.addColorStop(1.0, "rgba(25, 2, 12, 0.78)");
+        ctx.fillStyle = sideGrad;
+        ctx.fillRect(0, 0, size, size);
 
-      PETAL_LAYERS.forEach((layer, lIdx) => {
-        for (let p = 0; p < layer.count; p++) {
-          const az = (p / layer.count) * Math.PI * 2 + lIdx * 0.44 + randRange(-0.05, 0.05);
-          const dirX = Math.cos(az);
-          const dirZ = Math.sin(az);
-          const tanX = -dirZ;
-          const tanZ = dirX;
+        // Fine parallel radial columns of "I love you" in all 100 languages
+        const cols = 42;
+        const colW = size / cols;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 17px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
-          const pivotX = dirX * layer.baseR * 0.55;
-          const pivotY = FLOWER_CENTER_Y - 0.12 - lIdx * 0.08;
-          const pivotZ = dirZ * layer.baseR * 0.55;
+        let wordIdx = 0;
+        for (let c = 0; c < cols; c++) {
+          const xCenter = (c + 0.5) * colW;
+          let y = size - 16 - (c % 3) * 14;
+          while (y > 14) {
+            const phrase = LANGUAGES[wordIdx % LANGUAGES.length][1];
+            wordIdx++;
+            const heightFrac = 1 - y / size;
+            const alpha = 0.35 + heightFrac * 0.52;
+            ctx.fillStyle = heightFrac > 0.72
+              ? `rgba(255, 210, 232, ${alpha.toFixed(2)})`
+              : `rgba(235, 145, 190, ${alpha.toFixed(2)})`;
 
-          // Structured radial-row sampling + slight jitter for dense velvety look
-          const cols = Math.max(8, Math.round(Math.sqrt(layer.words * 1.1)));
-          const rows = Math.max(8, Math.round(layer.words / cols));
+            ctx.save();
+            ctx.translate(xCenter, y);
+            ctx.rotate(-Math.PI / 2); // Run radially from petal base toward tip
+            ctx.fillText(phrase, 0, 0);
+            ctx.restore();
 
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const u = THREE.MathUtils.clamp((r + 0.15 + rand() * 0.7) / rows, 0.02, 0.99);
-              const v = THREE.MathUtils.clamp(((c + 0.15 + rand() * 0.7) / cols) * 2 - 1, -1, 1);
-
-              // Broad rounded fan/camellia petal silhouette
-              const roundEdge = Math.pow(Math.sin(Math.pow(u, 0.52) * Math.PI * 0.93), 0.68);
-              const wProfile = roundEdge * layer.width * 0.5;
-              const across = v * wProfile;
-
-              // Cupped 3D bowl curvature (edges curl gently inward/upward)
-              const cup = (v * v) * 0.48 * u;
-              const budY = pivotY + u * layer.len;
-              const budOut = layer.baseR * 0.38 + Math.sin(u * Math.PI * 0.8) * 0.85 - cup;
-
-              const tx = dirX * budOut + tanX * across;
-              const ty = budY;
-              const tz = dirZ * budOut + tanZ * across;
-
-              // Velvety plum-to-orchid-pink gradient (darker at base & inner folds, brighter on outer rim)
-              const rimGlow = Math.pow(u, 0.85);
-              const stripe = 0.92 + Math.sin(v * 18.0 + p) * 0.08;
-              const lightness = THREE.MathUtils.clamp((0.17 + rimGlow * 0.44 + lIdx * 0.03) * stripe, 0.14, 0.74);
-              const saturation = THREE.MathUtils.lerp(0.72, 0.62, rimGlow);
-              const col = new THREE.Color().setHSL(0.918 + randRange(-0.012, 0.012), saturation, lightness);
-
-              addWord({
-                langIdx: nextLang(),
-                startPos: [tx * 1.55, ty + randRange(5, 10), tz * 1.55],
-                targetPos: [tx, ty, tz],
-                tStart: 5.1 + u * 0.7 + lIdx * 0.14,
-                tEnd: 5.85 + u * 0.7 + lIdx * 0.14,
-                scaleX: randRange(1.05, 1.38),
-                scaleY: 0.48,
-                color: col,
-                pivot: [pivotX, pivotY, pivotZ],
-                radial: [dirX, 0, dirZ],
-                bloomStart: layer.tBStart + (p % 3) * 0.1,
-                bloomEnd: layer.tBEnd + (p % 3) * 0.1,
-                bloomAngle: layer.bloomAngle + randRange(-0.05, 0.05)
-              });
-            }
+            const adv = Math.max(46, ctx.measureText(phrase).width + 12);
+            y -= adv;
           }
         }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createRoundedPetalGeometry(width, len, cupDepth) {
+        const segU = 20;
+        const segV = 20;
+        const geo = new THREE.BufferGeometry();
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+
+        for (let iu = 0; iu <= segU; iu++) {
+          const u = iu / segU; // 0 = base, 1 = rounded tip
+          // Broad camellia/rose petal width profile
+          const halfW = Math.pow(Math.sin(Math.pow(u, 0.48) * Math.PI * 0.93), 0.62) * (width * 0.5);
+          for (let iv = 0; iv <= segV; iv++) {
+            const vNorm = iv / segV;
+            const v = vNorm * 2 - 1; // -1 .. +1
+            const x = v * halfW;
+            // Rounded top edge + slight central dip like a natural rose petal
+            const tipArch = Math.cos(v * Math.PI * 0.5) * 0.14 * len * Math.pow(u, 1.5);
+            const y = u * len + tipArch;
+            // Concave 3D bowl cup + gentle outward curl near rim
+            const bowl = (1 - v * v) * Math.sin(u * Math.PI * 0.85) * cupDepth;
+            const curl = Math.pow(u, 2.4) * 0.35;
+            const z = -bowl + curl + Math.sin(v * 4.5) * 0.04 * u;
+
+            positions.push(x, y, z);
+            uvs.push(vNorm, u);
+          }
+        }
+
+        for (let iu = 0; iu < segU; iu++) {
+          for (let iv = 0; iv < segV; iv++) {
+            const a = iu * (segV + 1) + iv;
+            const b = a + 1;
+            const c = (iu + 1) * (segV + 1) + iv;
+            const d = c + 1;
+            indices.push(a, b, d);
+            indices.push(a, d, c);
+          }
+        }
+
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      const petalTexture = createPetalWordTexture();
+      const flowerGroup = new THREE.Group();
+      flowerGroup.position.set(0, FLOWER_CENTER_Y, 0);
+      scene.add(flowerGroup);
+
+      const petalLayers = [
+        { count: 5, baseR: 0.22, yOff: 0.25, len: 2.3, width: 2.4, cup: 0.65, closedAngle: 0.08, openAngle: 0.30, tAppear: 4.7, tBloom: 5.8, tEnd: 8.6, tint: 0xd99bb8 },
+        { count: 6, baseR: 0.45, yOff: 0.15, len: 3.1, width: 3.4, cup: 0.78, closedAngle: 0.14, openAngle: 0.56, tAppear: 4.9, tBloom: 5.6, tEnd: 9.0, tint: 0xe6a8c6 },
+        { count: 7, baseR: 0.72, yOff: 0.05, len: 4.1, width: 4.5, cup: 0.88, closedAngle: 0.20, openAngle: 0.88, tAppear: 5.0, tBloom: 5.4, tEnd: 9.4, tint: 0xf2b8d4 },
+        { count: 8, baseR: 1.02, yOff: -0.05, len: 5.0, width: 5.5, cup: 0.95, closedAngle: 0.26, openAngle: 1.22, tAppear: 5.1, tBloom: 5.3, tEnd: 9.6, tint: 0xffcce4 },
+        { count: 8, baseR: 1.30, yOff: -0.18, len: 5.8, width: 6.4, cup: 1.02, closedAngle: 0.32, openAngle: 1.52, tAppear: 5.2, tBloom: 5.2, tEnd: 9.8, tint: 0xffdbed }
+      ];
+
+      const petalEntries = [];
+      petalLayers.forEach((layer, lIdx) => {
+        const geo = createRoundedPetalGeometry(layer.width, layer.len, layer.cup);
+        const mat = new THREE.MeshStandardMaterial({
+          map: petalTexture,
+          color: new THREE.Color(layer.tint),
+          roughness: 0.78,
+          metalness: 0.04,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0
+        });
+
+        for (let p = 0; p < layer.count; p++) {
+          const az = (p / layer.count) * Math.PI * 2 + lIdx * 0.42 + randRange(-0.05, 0.05);
+          const holder = new THREE.Group();
+          holder.rotation.y = az;
+
+          const pivot = new THREE.Group();
+          pivot.position.set(0, layer.yOff, layer.baseR);
+
+          const mesh = new THREE.Mesh(geo, mat);
+          pivot.add(mesh);
+          holder.add(pivot);
+          flowerGroup.add(holder);
+
+          petalEntries.push({
+            pivot,
+            mat,
+            closedAngle: layer.closedAngle,
+            openAngle: layer.openAngle + randRange(-0.05, 0.05),
+            tAppear: layer.tAppear + p * 0.05,
+            tBloom: layer.tBloom + (p % 3) * 0.1,
+            tEnd: layer.tEnd + (p % 3) * 0.1
+          });
+        }
       });
+
+      function updatePetals(t) {
+        const loopFade = 1 - THREE.MathUtils.smoothstep(t, LOOP_DURATION - 0.85, LOOP_DURATION);
+        for (let i = 0; i < petalEntries.length; i++) {
+          const pe = petalEntries[i];
+          const appear = THREE.MathUtils.clamp((t - pe.tAppear) / 0.75, 0, 1);
+          const easedAppear = 1 - Math.pow(1 - appear, 3);
+          const scale = 0.25 + 0.75 * easedAppear;
+          pe.pivot.scale.set(scale, scale, scale);
+          pe.mat.opacity = appear * loopFade;
+
+          const bp = THREE.MathUtils.clamp((t - pe.tBloom) / (pe.tEnd - pe.tBloom), 0, 1);
+          const easedBloom = -(Math.cos(Math.PI * bp) - 1) * 0.5;
+          pe.pivot.rotation.x = THREE.MathUtils.lerp(pe.closedAngle, pe.openAngle, easedBloom);
+        }
+      }
 
       // ------------------------------------------------------------------
       // 5. InstancedBufferGeometry + Custom Bloom Shader (1 Draw Call)
@@ -903,7 +980,7 @@
         } else if (t < 4.5) {
           label = "STAGE 02 // GROWING STEM & LEAVES";
         } else if (t < 6.0) {
-          label = "STAGE 03 // GOLDEN HEART FORMATION";
+          label = "STAGE 03 // INNER PETAL HEART";
         } else if (t < 11.2) {
           label = "STAGE 04 // PETALS BLOOMING IN 100 LANGUAGES";
         } else if (t < 13.6) {
@@ -1138,6 +1215,7 @@
         }
 
         wordShaderMat.uniforms.uTime.value = elapsed;
+        updatePetals(elapsed);
         if (isManualCamera) {
           applyManualCamera();
         } else {
